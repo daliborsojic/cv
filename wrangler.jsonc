@@ -4,5 +4,11 @@
   "assets": {
     "directory": "./dist",
     "not_found_handling": "404-page"
-  }
+  },
+  "routes": [
+    {
+      "pattern": "dalibor-sojic.live.net.mk",
+      "custom_domain": true
+    }
+  ]
 }
