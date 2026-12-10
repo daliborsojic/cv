@@ -1,47 +1,6 @@
-@use "@livenetworks/ashlar/theme/config/mixins" as *;
-@use "../kit" as *;
+@use "@livenetworks/ashlar/theme/presentation/features" as *;
 
-#services {
-    @include cv-band;
-
-    .grid-4 > li {
-        @include cv-card;
-        @include cv-lift;
-        position: relative;
-        overflow: hidden;
-        padding: clamp(1.5rem, 3vw, 2rem);
-
-        // Accent glow that warms up on hover.
-        &::after {
-            content: "";
-            position: absolute;
-            inset-block-start: -5rem;
-            inset-inline-end: -5rem;
-            inline-size: 11rem;
-            block-size: 11rem;
-            border-radius: 50%;
-            background: color-mix(in srgb, var(--cv-accent) 16%, transparent);
-            filter: blur(30px);
-            opacity: .5;
-            transition: opacity .35s ease;
-            pointer-events: none;
-        }
-        &:hover::after { opacity: 1; }
-    }
-
-    figure {
-        display: grid;
-        place-items: center;
-        inline-size: 3.25rem;
-        block-size: 3.25rem;
-        margin: 0 0 1.25rem;
-        border-radius: 1rem;
-        color: var(--cv-accent-ink);
-        background: color-mix(in srgb, var(--cv-accent) 13%, transparent);
-
-        .ln-icon { inline-size: 1.6rem; block-size: 1.6rem; }
-    }
-
-    h3 { margin-block-end: .6rem; }
-    p { color: var(--fg-muted); font-size: .98rem; line-height: 1.65; }
-}
+// Ashlar feature cards (icon tile + h3 + p) on a sand band; the icon tile
+// and hover tint follow each card's data-theme.
+#services { background: var(--bg-sunken); }
+#services .grid-4 > li { @include feature-card; }

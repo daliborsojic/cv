@@ -2,7 +2,7 @@
 
 Static, SEO-ready personal CV (MK + EN) on **ln-ashlar** (presentation layer).
 Structure and motion are modelled on marjan.e-net.mk; content is Dalibor's own
-(from `Curriculum_Vitae_-_Dalibor_Shojikj.docx` + ISO 42001 + ln-ashlar).
+(from `Curriculum_Vitae_-_Dalibor_Shojikj.docx` + ISO 42001 + Ashlar).
 
 This file is the brief for implementing and finishing the project in VS Code
 (including Claude Code agents). Read it fully before changing code.
@@ -56,12 +56,10 @@ dalibor-cv/
 │  └─ scss/
 │     ├─ main.scss          ← entry: ashlar landing layer + partials
 │     ├─ _fonts.scss        ← Unbounded (display) + Onest (text), variable, cyrillic + latin
-│     ├─ _tokens.scss       ← paper/ink surfaces, 3 accents, data-accent mapping
-│     ├─ _base.scss         ← primitives: eyebrow, brand-dots, tag-list, check-list, cert-list, btn, skip-link
-│     ├─ _kit.scss          ← project mixins: cv-card, cv-lift, cv-band
-│     ├─ _ambient.scss      ← blurred colour blobs (body pseudo-elements)
-│     ├─ _header.scss       ← sticky header, scroll-progress line, header lift, aria-current pills
-│     └─ sections/_hero … _footer.scss  ← one partial per section, scoped by #id
+│     ├─ _tokens.scss       ← paper/ink surfaces, brand trio, accents as data-theme (red / amber / teal)
+│     ├─ _base.scss         ← type, brand-dots, tag-list, skip-link, scroll-progress line, footer row
+│     ├─ _kit.scss          ← one project mixin: cv-card
+│     └─ sections/_hero … _contact.scss ← one partial per section, scoped by #id
 └─ docs/ashlar-pr/          ← original component drafts (superseded, see ln-ashlar docs)
 ```
 
@@ -74,14 +72,21 @@ Live Networks" never goes stale). The build fails if a token is left over.
   #experience #services #skills #certifications #partners #talks #contact`.
 - Repeating siblings are always `<ul>/<ol>` + `<li>`.
 - **No single-use classes.** Sections are styled through their `#id` and
-  semantic children. Classes in HTML are only ashlar primitives
-  (`landing-section(-sm)`, `landing-container`, `split-layout`, `grid-2/3/4`,
-  `cta-box`, `hero-section`, `hero-title`, `btn*`, `nav-*`,
-  `site-header`, `site-footer`, `collapsible*`) or project primitives used 2+
-  times (`eyebrow`, `brand-dots`, `tag-list`, `check-list`, `cert-list`).
+  semantic children. Classes in HTML are only ashlar's landing classes
+  (`landing-*`, `split-layout`, `grid-2/3/4`, `hero-*`, `text-gradient`,
+  `proof-label`, `section-header/-title/-lead`, `eyebrow`, `kicker`,
+  `badge-pill`, `checklist`, `cta-box`, `btn*`, `nav-*`, `site-*`,
+  `collapsible*`) or project primitives used 2+ times (`brand-dots`,
+  `tag-list`).
+- **Ashlar first.** Before writing SCSS, look for the class or mixin: cards
+  with an icon are `feature-card`, metrics `stat-item`, tags `chip`, icon
+  squares `icon-tile`, hover lift `glow-hover`. Project SCSS holds deltas only.
+- **Accents are `data-theme`** (`red`, `amber`, `teal`; blue is the page
+  brand and needs no attribute). It rebinds `--brand-primary`, so ashlar
+  recipes follow; read `--color-accent`, never a project accent variable.
 - Zero inline styles; zero display text in JS.
 - Theme: light paper canvas (`data-mode="light"`), dark islands on the last
-  metric tile and the contact card (`data-mode="dark"`).
+  metric tile, the skills band and the contact card (`data-mode="dark"`).
 - Animations: only `transform`, `translate`, `opacity`, `filter`; all behind
   `motion-safe` / `prefers-reduced-motion`.
 
@@ -92,6 +97,7 @@ Live Networks" never goes stale). The build fails if a token is left over.
 | "Show more" in timeline, mobile menu | `ln-toggle` + `.collapsible` |
 | Email / phone vs. scrapers | `ln-obfuscator` (ROT13 letters, digits by its own encoder) |
 | Icons | `ln-icon` (Tabler sprite, `#ln-icon-*`) |
+| Abbreviation expansions | `ln-tooltip` on `<abbr data-ln-tooltip title="…">` (JS portal bubble; native `title` without JS) |
 | Animated counters | **`ln-count`** (new in ashlar) |
 | Active section in menu | **`ln-scrollspy`** (new) → `aria-current="location"` |
 | Reveal on scroll, stagger | **`ln-reveal`** (new) — never hides above-the-fold or no-JS content |
@@ -99,24 +105,42 @@ Live Networks" never goes stale). The build fails if a token is left over.
 | Skills ticker band | **`ln-marquee`** (new) |
 | Scroll progress line | `@include scroll-progress` (new `presentation/scroll`, CSS `scroll()`) |
 | Timeline rail fill + lit markers | `@include timeline-progress` + `@include scroll-lit` (CSS `view()`, `--ln-lit`) |
-| Header border/shadow after scroll | CSS scroll timeline in `_header.scss` |
 | Hero load-in, orbit arcs, floating badges | CSS keyframes in `sections/_hero.scss` |
 
-The five new components and the `presentation/scroll` mixins live in the
-ln-ashlar repo (uncommitted at the time of writing). Until they are released
-to npm, `package.json` points at the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`); switch to the published
-version afterwards — no HTML changes.
+The site needs ashlar v2.7.0 or later (SCSS entry `theme/ashlar-landing`,
+bundle `dist/ashlar.iife.js`). `package.json` still points at the local
+checkout (`file:../../../../../laragon/www/ln-ashlar`); v2.7.0 is on npm, so
+it can switch to the published version with no HTML changes.
 
 ---
 
 ## 3. Content decisions
 
 - Source: the uploaded CV. Added: ISO/IEC 42001 Lead Auditor (LRQA, 2026),
-  "Creator of ln-ashlar" (hero badge + project card, links to
-  https://ashlar.software), WatchGuard partner (affiliation strip with the
-  official logo, `#partners` card, services, skills), podcast talk
-  "Поткастрување" (2026-09-16).
+  "Creator of Ashlar" (hero badge + project card, links to
+  https://ashlar.software; emblem + name in the affiliation strip),
+  WatchGuard partner (affiliation strip with the official logo, `#partners`
+  card, services, skills), podcast talk "Поткастрување" (2026-09-16).
+- **Brand marks:** Live Networks and Ashlar show their official mark next to
+  the name, in the affiliation strip and in the `#projects` card heading
+  (there on a white tile, so the mark keeps its colours on the accent panel).
+  The `<img>` has `alt=""` because the name follows as text.
+- **Project cards alternate on desktop:** every second card puts its accent
+  panel on the right (CSS grid placement only; DOM order unchanged, so mobile
+  and screen readers read every card the same way).
+- **Left out on request:** spoken languages (visible block and
+  `knowsLanguage` in JSON-LD); the `#partners` column holds only WatchGuard.
+- **Product name as on ashlar.software:** "Ashlar" in all copy, meta and
+  JSON-LD. `ln-ashlar` only in the GitHub repo URL; the npm name stays
+  `@livenetworks/ashlar`.
+- **Abbreviations:** every abbreviation in the visible content of `<main>` is
+  `<abbr data-ln-tooltip title="expansion">` (ISO, ISO/IEC, ISMS, QMS,
+  ИТ/IT, ИКТ/ICT, SEO, API, UI, AI, HTML, DOM, SCSS, MCP, WCAG, SPF, DKIM,
+  DMARC, DHCP, RADIUS, PPPoE, ISP, ICSAP, MKD-CIRT, MK), MK expansions in
+  Macedonian where an established term exists, otherwise the English name.
+  Not inside `ln-typewriter` (it rewrites `textContent`) or `ln-marquee`
+  (its clones are `inert`, so half the items would have no tooltip). Brand
+  and product names (LRQA, RINA, PHP, MySQL, npm, GQ) are not abbreviations.
 - **Services are what Dalibor can sell.** No ISO audits (only a certification
   body can audit) and no procurement specifications. Service copy is written
   for a CEO, not an admin: outcomes first, no product names like HAProxy or
@@ -143,11 +167,12 @@ version afterwards — no HTML changes.
 - [x] `canonical` self-referencing; `hreflang` mk / en / x-default (both pages + sitemap).
 - [x] Open Graph (`og:type=profile`, image 1200×630 per language) + Twitter card.
 - [x] JSON-LD `ProfilePage` → `Person` (shared `@id` across languages),
-      `worksFor`, `hasCredential`, `knowsAbout`, `knowsLanguage`, `sameAs`.
+      `worksFor`, `hasCredential`, `knowsAbout`, `sameAs`.
 - [x] `robots.txt` + `sitemap.xml` with `xhtml:link` alternates.
-- [x] LCP portrait preloaded with `fetchpriority="high"`, explicit width/height.
+- [x] LCP portrait (`Dalibor-Sojic.webp`, JPG fallback via `<picture>`) preloaded with `type="image/webp"` and `fetchpriority="high"`, explicit width/height.
 - [x] `<time datetime>` for all dates, `<data value>` for metrics.
-- [~] `og-mk.jpg`, `og-en.jpg`, portrait files: placeholders generated; replace with real ones (img/README.md).
+- [x] Real portrait: `img/Dalibor-Sojic.webp` + `.jpg`.
+- [~] `og-mk.jpg`, `og-en.jpg`: placeholders generated; replace with real ones (img/README.md).
 - [ ] Set `SITE_URL` and `LINKEDIN_URL` in `site.config.json`.
 - [ ] After deploy: Google Rich Results Test, validator.w3.org, Lighthouse
       (target 100/100/100/100, CLS 0).
@@ -177,9 +202,8 @@ Open:
 
 ## 6. Release order
 
-1. Commit and release the ln-ashlar changes (5 components, `presentation/scroll`,
-   docs, tests); bump `@livenetworks/ashlar` here from the local link to the
-   released version.
+1. Bump `@livenetworks/ashlar` from the local link to the npm release
+   (v2.7.0 or later).
 2. Replace placeholder images, set config tokens, `npm run build`, deploy `dist/`.
 3. SEO validation (§4).
 

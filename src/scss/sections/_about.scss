@@ -1,87 +1,27 @@
 @use "@livenetworks/ashlar/theme/config/mixins" as *;
-@use "../kit" as *;
+@use "@livenetworks/ashlar/theme/presentation/stats" as *;
 
-#about {
-    .split-layout {
-        align-items: start;
-        @include mq-up(lg) { grid-template-columns: 1.05fr .95fr; }
-    }
+#about .split-layout { align-items: start; }
 
-    header > p:not(.eyebrow) {
-        color: var(--fg-muted);
-        font-size: 1.08rem;
-    }
-    header > p + p { margin-block-start: 1rem; }
-    .tag-list { margin-block-start: 1.75rem; }
-}
-
-// Three figures in a staggered 2-column grid; the last one is a dark tile.
+// Three ashlar stat tiles in a staggered 2-column grid; the last one is a
+// dark island (data-mode="dark") with a gradient number (.text-gradient).
 #metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    gap: var(--size-md);
 
     > li {
-        @include cv-card;
+        @include stat-item;
         display: grid;
         align-content: end;
-        gap: .35rem;
         min-block-size: clamp(8.5rem, 16vw, 11rem);
-        padding: clamp(1.25rem, 2.5vw, 2rem);
-    }
+        text-align: start;
 
-    // Masonry feel: the right column sits lower (offset, not translate —
-    // ln-reveal animates `translate`).
+        strong { font-family: var(--font-display); color: var(--color-accent); }
+        strong > data { display: inline; margin: 0; color: inherit; }   // the counter inside <strong>
+    }
+    // The right column sits lower (offset, not translate: ln-reveal owns it).
     @include mq-up(sm) {
-        > li:nth-child(even) {
-            position: relative;
-            inset-block-start: 2.5rem;
-        }
-    }
-
-    strong {
-        font-family: var(--font-display);
-        font-size: clamp(2.5rem, 5vw, 3.75rem);
-        font-weight: 750;
-        line-height: 1;
-        letter-spacing: -.05em;
-        font-variant-numeric: tabular-nums;
-    }
-    span {
-        font-size: .95rem;
-        line-height: 1.4;
-        color: var(--fg-muted);
-    }
-
-    > li:nth-child(1) strong { color: var(--cv-blue); }
-    > li:nth-child(2) strong { color: var(--cv-red); }
-
-    > li:nth-child(3) {
-        position: relative;
-        overflow: hidden;
-        background: var(--cv-ink);
-        box-shadow: 0 24px 48px -24px hsl(228 30% 10% / .6);
-
-        &::before {
-            content: "";
-            position: absolute;
-            inset-block-start: -40%;
-            inset-inline-end: -30%;
-            inline-size: 80%;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: color-mix(in srgb, var(--cv-blue) 55%, transparent);
-            filter: blur(40px);
-            pointer-events: none;
-        }
-        > * { position: relative; }
-
-        strong {
-            background: linear-gradient(90deg, hsl(213 90% 72%), hsl(4 90% 70%), hsl(38 95% 62%));
-            -webkit-background-clip: text;
-            background-clip: text;
-            color: transparent;
-        }
-        span { color: hsl(40 20% 80%); }
+        > li:nth-child(even) { position: relative; inset-block-start: 2.5rem; }
     }
 }

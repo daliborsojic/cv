@@ -1,69 +1,46 @@
 @use "@livenetworks/ashlar/theme/config/mixins" as *;
+@use "@livenetworks/ashlar/theme/presentation/scroll" as *;
 
-// ---- Canvas & type -------------------------------------------------------
+// On both: from body alone it propagates to the viewport, and ashlar's hidden
+// tooltip bubbles (nowrap ::after) then widen the page on phones.
+html, body { overflow-x: clip; }
 
-html { scroll-behavior: smooth; }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-
-body {
-    font-family: var(--font-sans);
-    font-size: 1.0625rem;
-    line-height: 1.7;
-    color: var(--color-fg);
-    background: var(--bg-base);
-    -webkit-font-smoothing: antialiased;
-    overflow-x: clip;
-}
-
-h1, h2, h3 {
+h1, h2, h3, .nav-brand {
     font-family: var(--font-display);
-    color: var(--color-fg);
     text-wrap: balance;
 }
-
-main h2 {
-    font-size: clamp(1.9rem, 3.6vw + .4rem, 3.25rem);
-    line-height: 1.08;
-    font-weight: 700;
-    letter-spacing: -.035em;
-}
-
-main h3 {
-    font-size: 1.2rem;
-    line-height: 1.3;
-    font-weight: 650;
-    letter-spacing: -.02em;
-}
-
-main h2 + p { margin-block-start: 1.25rem; }
+h3 { letter-spacing: -.02em; line-height: 1.3; }
 
 // Anchored sections land below the sticky header.
 main [id] { scroll-margin-top: 5rem; }
 
-// Section intro (eyebrow + h2) — first <header> of a section container.
-.landing-section > .landing-container > header,
-#credentials section > header {
-    margin-block-end: clamp(2rem, 4vw, 3.25rem);
-    max-inline-size: 46rem;
+// <abbr data-ln-tooltip title="…">: ln-tooltip shows the expansion. :where()
+// lets a badge abbr (certificates) drop the underline without a fight.
+:where(abbr[data-ln-tooltip]) {
+    text-decoration: underline dotted;
+    text-decoration-thickness: 1px;
+    text-decoration-color: color-mix(in srgb, currentColor 45%, transparent);
+    text-underline-offset: .2em;
+    cursor: help;
 }
+.ln-tooltip { white-space: normal; text-wrap: balance; }   // long expansions wrap
 
-// ---- Reusable project primitives (used 2+ times in the HTML) -------------
+// ---- Project primitives (2+ uses) ---------------------------------------
 
 .skip-link {
     position: absolute;
-    inset-inline-start: 1rem;
-    inset-block-start: -100%;
+    inset: -100% auto auto 1rem;
     z-index: 200;
-    padding: .5rem 1rem;
-    border-radius: 999px;
-    background: var(--cv-ink);
-    color: #fff;
+    padding: var(--size-sm) var(--size-md);
+    border-radius: var(--radius-full);
+    background: var(--color-fg);
+    color: var(--bg-base);
     &:focus { inset-block-start: 1rem; }
 }
 
 // The three coloured dots of the logo — one element, three gradients.
+// Always a flex item (brand link, .badge-pill), so no display needed.
 .brand-dots {
-    display: inline-block;
     flex-shrink: 0;
     inline-size: 2.6em;
     block-size: .7em;
@@ -73,139 +50,24 @@ main [id] { scroll-margin-top: 5rem; }
         radial-gradient(circle closest-side, var(--cv-amber) 96%, transparent) 100% 50% / .7em .7em no-repeat;
 }
 
-// Pill label above each section heading.
-.eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: .5rem;
-    margin-block-end: 1rem;
-    padding: .3rem .85rem;
-    border-radius: 999px;
-    font-size: .875rem;
-    font-weight: 500;
-    letter-spacing: 0;
-    text-transform: none;
-    color: var(--cv-blue);
-    background: color-mix(in srgb, var(--cv-blue) 10%, transparent);
-
-    &::before {
-        content: "";
-        inline-size: .45rem;
-        block-size: .45rem;
-        border-radius: 50%;
-        background: conic-gradient(var(--cv-blue) 0 33%, var(--cv-red) 0 66%, var(--cv-amber) 0);
-    }
-    &:has(.brand-dots)::before { content: none; }
+// Ashlar's own .btn-hero look: its landing bundle loads .btn later, which
+// resets these three at equal specificity.
+.btn-hero {
+    --btn-font-size: var(--text-base);
+    font-weight: 600;
+    border-radius: var(--radius-full);
 }
 
+// Chip row: ashlar chips; an item marked .badge-pill keeps the accent pill.
 .tag-list {
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
-
-    > li {
-        padding: .35rem .9rem;
-        border-radius: 999px;
-        border: 1px solid var(--cv-line);
-        background: var(--bg-elevated);
-        font-size: .875rem;
-        line-height: 1.4;
-    }
-    > li[data-accent] {
-        border-color: transparent;
-        font-weight: 600;
-        color: var(--cv-accent-ink);
-        background: color-mix(in srgb, var(--cv-accent) 12%, transparent);
-    }
+    gap: var(--size-xs-up);
+    > li:not(.badge-pill) { @include chip; }
 }
 
-.check-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-    gap: .85rem 2rem;
-
-    > li {
-        position: relative;
-        padding-inline-start: 1.6rem;
-        line-height: 1.55;
-    }
-    > li::before {
-        content: "";
-        position: absolute;
-        inset-inline-start: 0;
-        inset-block-start: .3em;
-        inline-size: .8rem;
-        block-size: .8rem;
-        border-radius: 50%;
-        border: 3px solid var(--cv-accent, var(--cv-blue));
-    }
-}
-
-// Rows with a coloured badge (certificates).
-.cert-list {
-    display: grid;
-    gap: 1rem;
-
-    > li {
-        display: grid;
-        grid-template-columns: auto 1fr;
-        column-gap: 1.1rem;
-        align-items: center;
-        padding: 1.1rem 1.25rem;
-        border-radius: 1.25rem;
-        background: var(--bg-elevated);
-        box-shadow: var(--cv-shadow);
-    }
-    abbr {
-        grid-row: span 2;
-        display: grid;
-        place-items: center;
-        inline-size: 3.4rem;
-        block-size: 3.4rem;
-        border-radius: .9rem;
-        text-decoration: none;
-        font-family: var(--font-display);
-        font-weight: 700;
-        font-size: .7rem;
-        letter-spacing: -.04em;
-        color: #fff;
-        background: var(--cv-accent, var(--cv-blue));
-    }
-    h3 { font-size: 1.02rem; }
-    p { margin: 0; color: var(--fg-muted); font-size: .95rem; }
-    mark {
-        display: inline-block;
-        margin-inline-start: .35rem;
-        padding: .1rem .45rem;
-        border-radius: 999px;
-        vertical-align: .15em;
-        font-family: var(--font-sans);
-        font-size: .65rem;
-        font-weight: 700;
-        letter-spacing: .06em;
-        text-transform: uppercase;
-        color: var(--cv-red);
-        background: color-mix(in srgb, var(--cv-red) 12%, transparent);
-    }
-}
-
-// Pill buttons everywhere on this site.
-.btn {
-    --btn-padding-y: .8rem;
-    --btn-padding-x: 1.5rem;
-    --btn-font-size: .95rem;
-    border-radius: 999px;
-    font-weight: 600;
-    gap: .55rem;
-}
-.btn-sm {
-    --btn-padding-y: .5rem;
-    --btn-padding-x: 1.1rem;
-    --btn-font-size: .85rem;
-}
-
-// "Show more / Show less": the label follows aria-expanded (set by ln-toggle).
-[data-ln-toggle-for] > span + span { display: none; }
+// "Show more / Show less": the label follows aria-expanded (ln-toggle).
+[data-ln-toggle-for] > span + span,
 [data-ln-toggle-for][aria-expanded="true"] > span:first-child { display: none; }
 [data-ln-toggle-for][aria-expanded="true"] > span + span { display: inline; }
 
@@ -213,4 +75,33 @@ main [id] { scroll-margin-top: 5rem; }
 @media (scripting: none) {
     .collapsible { grid-template-rows: 1fr; }
     [data-ln-toggle-for] { display: none; }
+}
+
+// ---- Header & footer -----------------------------------------------------
+
+// Reading progress in the brand gradient along the header's top edge.
+.site-header::after {
+    @include scroll-progress(var(--cv-gradient));
+    inset-block: 0 auto;
+}
+
+.site-footer {
+    margin-block-start: 0;
+    padding-block: var(--size-xl);
+
+    > .landing-container {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--size-md) var(--size-xl);
+    }
+    .nav-brand {
+        display: inline-flex;
+        align-items: center;
+        gap: var(--size-sm);
+        font-weight: 700;
+        color: var(--color-fg);
+    }
+    p { font-size: var(--text-sm); color: var(--fg-muted); }
 }

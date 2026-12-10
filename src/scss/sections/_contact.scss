@@ -1,28 +1,11 @@
-@use "@livenetworks/ashlar/theme/config/mixins" as *;
-
-// Dark CTA island with three brand glows.
+// Ashlar .cta-box as a dark island (data-mode="dark"): surface, text,
+// buttons and its primary glow come from the library. Deltas: red + amber
+// glows along the bottom, the ringed portrait, the link chips.
 #contact .cta-box {
-    border: 0;
-    border-radius: 2.25rem;
-    padding: clamp(2.75rem, 6vw, 5rem) clamp(1.5rem, 5vw, 4rem);
-    background: var(--cv-ink);
-    color: hsl(40 33% 96%);
-    box-shadow: 0 40px 80px -40px hsl(228 30% 10% / .65);
-    isolation: isolate;
-
-    &::before {
-        inset-block-start: -10rem;
-        inline-size: clamp(22rem, 60vw, 46rem);
-        block-size: clamp(14rem, 30vw, 24rem);
-        background: radial-gradient(ellipse at center, color-mix(in srgb, var(--cv-blue) 55%, transparent), transparent 70%);
-        filter: blur(60px);
-    }
     &::after {
         content: "";
         position: absolute;
-        z-index: 0;
-        inset-block-end: -9rem;
-        inset-inline: -6rem;
+        inset: auto -6rem -9rem;
         block-size: 16rem;
         background:
             radial-gradient(closest-side at 18% 50%, color-mix(in srgb, var(--cv-red) 45%, transparent), transparent),
@@ -31,61 +14,18 @@
         pointer-events: none;
     }
 
-    // Small portrait with a gradient ring.
-    > img {
-        display: block;
+    > picture { display: block; }
+    img {
         inline-size: 5.5rem;
-        block-size: 5.5rem;
-        margin: 0 auto 1.75rem;
+        aspect-ratio: 1;
+        margin: 0 auto var(--size-lg);
         padding: 3px;
         border-radius: 50%;
         object-fit: cover;
-        background: conic-gradient(var(--cv-blue), var(--cv-red), var(--cv-amber), var(--cv-blue));
+        background: var(--cv-ring);
     }
 
-    h2 {
-        color: #fff;
-        font-size: clamp(1.9rem, 3.8vw, 3.1rem);
-        max-inline-size: 48rem;
-        margin-inline: auto;
-    }
-    > p:not(:last-child) { color: hsl(40 20% 80%); }
-
-    nav {
-        margin-block-end: 2.25rem;
-        .btn-hero { box-shadow: 0 12px 30px -12px hsl(213 80% 55% / .8); }
-        .btn-ghost {
-            --btn-padding-y: .8rem;
-            color: #fff;
-            border: 1px solid hsl(0 0% 100% / .22);
-            background: hsl(0 0% 100% / .06);
-            &:hover { background: hsl(0 0% 100% / .14); color: #fff; }
-        }
-    }
-
-    > ul {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: .6rem;
-        margin-block-end: 1.75rem;
-
-        a {
-            display: inline-block;
-            padding: .4rem .95rem;
-            border-radius: 999px;
-            border: 1px solid hsl(0 0% 100% / .16);
-            font-size: .88rem;
-            color: hsl(40 20% 86%);
-            text-decoration: none;
-            transition: background-color .2s ease, color .2s ease;
-            &:hover { background: hsl(0 0% 100% / .1); color: #fff; }
-        }
-    }
-
-    > p:last-child {
-        margin-block-end: 0;
-        font-size: .9rem;
-        color: hsl(40 12% 66%);
-    }
+    nav { margin-block-end: var(--size-xl); }
+    .tag-list { justify-content: center; margin-block-end: var(--size-lg); }
+    > p:last-child { margin-block-end: 0; font-size: var(--text-sm); }
 }

@@ -36,9 +36,8 @@ stops Pages from answering unknown URLs with the home page.
 `/` = MK, `/en/` = EN.
 
 `@livenetworks/ashlar` is linked to the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`) because the site uses components
-that are not released yet (ln-count, ln-scrollspy, ln-reveal, ln-typewriter,
-ln-marquee, presentation/scroll). After the release, replace it with the npm
+(`file:../../../../../laragon/www/ln-ashlar`). The site needs v2.7.0 or later,
+which is on npm, so the link can be replaced with the published
 version (`npm i @livenetworks/ashlar@latest`). Rebuild ashlar
 (`node scripts/build.mjs` in its repo) before `npm run build` here when you
 change it.

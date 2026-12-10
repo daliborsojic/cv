@@ -1,5 +1,5 @@
 // Build: compile SCSS, copy static files to dist/, replace {{TOKENS}},
-// copy the ln-ashlar IIFE bundle and the self-hosted fonts.
+// copy the Ashlar IIFE bundle and the self-hosted fonts.
 // Usage: node scripts/build.mjs [--watch]
 //
 // Tokens in .html / .xml / .txt / .webmanifest:
@@ -24,7 +24,7 @@ const FONTS = [
     "@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2",
     "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
 ];
-const ASHLAR_JS = "@livenetworks/ashlar/dist/ln-ashlar.iife.js";
+const ASHLAR_JS = "@livenetworks/ashlar/dist/ashlar.iife.js";
 
 function tokens() {
     const config = JSON.parse(readFileSync(join(ROOT, "site.config.json"), "utf8"));
@@ -62,9 +62,9 @@ function buildCss() {
 
 function copyVendor() {
     const js = join(MODULES, ASHLAR_JS);
-    if (!existsSync(js)) throw new Error(`Missing ${ASHLAR_JS} — build ln-ashlar first (node scripts/build.mjs in the ashlar repo)`);
+    if (!existsSync(js)) throw new Error(`Missing ${ASHLAR_JS} — build Ashlar first (node scripts/build.mjs in the ashlar repo)`);
     mkdirSync(join(DIST, "js"), { recursive: true });
-    cpSync(js, join(DIST, "js/ln-ashlar.iife.js"));
+    cpSync(js, join(DIST, "js/ashlar.iife.js"));
 
     mkdirSync(join(DIST, "fonts"), { recursive: true });
     for (const font of FONTS) {

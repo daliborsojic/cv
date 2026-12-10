@@ -1,51 +1,10 @@
-@use "@livenetworks/ashlar/theme/config/mixins" as *;
+@use "@livenetworks/ashlar/theme/presentation/effects" as *;
 @use "../kit" as *;
 
-#talks .grid-3 > li {
+// Talk cards: .kicker meta line, ashlar title link, muted summary.
+#talks .grid-2 > li {
     @include cv-card;
-    @include cv-lift;
-    position: relative;
-    display: grid;
-    align-content: start;
-    gap: .75rem;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    padding-block-start: clamp(2rem, 3.5vw, 2.75rem);
-
-    // Big quote mark in the corner.
-    &::before {
-        content: "\201C";
-        position: absolute;
-        inset-block-start: .25rem;
-        inset-inline-end: 1.5rem;
-        font-family: var(--font-display);
-        font-size: 6rem;
-        line-height: 1;
-        color: color-mix(in srgb, var(--cv-blue) 12%, transparent);
-        pointer-events: none;
-    }
-
-    > p:first-child {
-        padding-inline-end: 3.5rem;   // clear the quote mark
-        font-size: .82rem;
-        font-weight: 700;
-        letter-spacing: .08em;
-        text-transform: uppercase;
-        color: var(--cv-red);
-    }
-
-    h3 {
-        font-size: clamp(1.2rem, 2vw, 1.45rem);
-        line-height: 1.3;
-
-        a {
-            color: inherit;
-            text-decoration: none;
-            background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
-            transition: background-size .35s ease;
-        }
-        a:hover,
-        a:focus-visible { background-size: 100% 2px; }
-    }
+    @include glow-hover;
 
     > p:last-child { color: var(--fg-muted); }
 }

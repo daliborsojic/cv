@@ -1,26 +1,13 @@
-// Project mixins shared by the section partials.
-
-// White card on the paper canvas.
-@mixin cv-card($radius: var(--cv-radius)) {
-    border-radius: $radius;
+// White card on the paper canvas. Padding goes through ashlar's
+// --padding-y / --padding-x primitives, so an instance rebinds, not restyles.
+@mixin cv-card {
+    --padding-y: clamp(1.25rem, 2.5vw, 2rem);
+    --padding-x: clamp(1.25rem, 3vw, 2rem);
+    padding: var(--padding-y) var(--padding-x);
+    border: var(--border-width) solid var(--color-border);
+    border-radius: var(--radius-xl);
     background: var(--bg-elevated);
-    box-shadow: var(--cv-shadow);
-}
+    box-shadow: var(--shadow-sm);
 
-// Lift on hover (transform only; ln-reveal animates `translate`, so the
-// two never fight).
-@mixin cv-lift {
-    transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
-    &:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 1px 2px hsl(30 30% 20% / .05), 0 22px 44px -18px hsl(30 30% 20% / .22);
-    }
-    @media (prefers-reduced-motion: reduce) {
-        &:hover { transform: none; }
-    }
-}
-
-// Alternate sand band behind a section.
-@mixin cv-band {
-    background: var(--cv-sand);
+    > h3 { margin-block-end: var(--size-sm); }
 }

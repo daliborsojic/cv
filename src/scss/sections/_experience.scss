@@ -2,105 +2,64 @@
 @use "@livenetworks/ashlar/theme/presentation/scroll" as *;
 @use "../kit" as *;
 
-// Timeline: a rail that fills with the brand gradient as the list scrolls
-// past, and markers that light up as each role crosses the activation line.
-// Without scroll-timeline support (or with reduced motion) the rail is full
-// and every marker lit.
+// Timeline: the rail fills with the brand gradient as the list scrolls past
+// (timeline-progress); each marker lights up in its role's accent as the
+// role crosses the line (scroll-lit → --ln-lit). Without scroll timelines,
+// or with reduced motion, the rail is full and every marker lit.
 #experience ol {
+    --rail-indent: clamp(3rem, 6vw, 4.25rem);
     @include timeline-progress(
         $inset-inline-start: .95rem,
-        $thickness: 3px,
-        $track: var(--cv-line),
+        $track: var(--color-border),
         $fill: linear-gradient(180deg, var(--cv-blue), var(--cv-red) 55%, var(--cv-amber)),
         $line: 55vh
     );
     display: grid;
-    gap: 1.25rem;
-    padding-inline-start: clamp(3rem, 6vw, 4.25rem);
+    gap: var(--size-md-up);
+    padding-inline-start: var(--rail-indent);
 
     > li {
         @include scroll-lit($line: 55vh, $ramp: 8vh);
         @include cv-card;
-        --cv-accent: var(--cv-blue);
-        --cv-accent-ink: var(--cv-blue);
         position: relative;
-        padding: clamp(1.25rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2rem);
+        z-index: 1;   // markers above the rail's fill
 
-        // Marker on the rail: grey until reached, then the role's accent.
+        // Marker on the rail: neutral until reached, then the accent.
         &::before {
             content: "";
             position: absolute;
-            inset-block-start: clamp(1.6rem, 2.9vw, 2.15rem);
-            inset-inline-start: calc(-1 * clamp(3rem, 6vw, 4.25rem) + .95rem + 1.5px);
+            inset-block-start: calc(var(--padding-y) + .35rem);
+            inset-inline-start: calc(.95rem + 1.5px - var(--rail-indent));
             inline-size: 1.15rem;
-            block-size: 1.15rem;
+            aspect-ratio: 1;
             translate: -50% 0;
-            border-radius: 50%;
             border: 3px solid var(--bg-base);
-            background: color-mix(in srgb, var(--cv-accent) calc(var(--ln-lit) * 100%), var(--cv-line));
-            box-shadow: 0 0 0 calc(var(--ln-lit) * 6px) color-mix(in srgb, var(--cv-accent) 18%, transparent);
+            border-radius: 50%;
+            background: color-mix(in srgb, var(--color-accent) calc(var(--ln-lit) * 100%), var(--color-border));
+            box-shadow: 0 0 0 calc(var(--ln-lit) * 6px) var(--color-accent-tint-strong);
             scale: calc(.75 + var(--ln-lit) * .25);
         }
     }
-    > li:nth-child(3n + 2) { --cv-accent: var(--cv-red);   --cv-accent-ink: var(--cv-red); }
-    > li:nth-child(3n)     { --cv-accent: var(--cv-amber); --cv-accent-ink: var(--cv-amber-ink); }
 
+    // Role, date (.badge-pill), organisation.
     header {
         display: grid;
-        gap: .15rem 1rem;
-        margin-block-end: .75rem;
+        gap: var(--size-2xs) var(--size-md);
+        margin-block-end: var(--size-sm-up);
 
+        > .badge-pill { justify-self: start; }
+        > p:last-child { font-weight: 600; color: var(--color-accent); }
         @include mq-up(md) {
             grid-template-columns: 1fr auto;
-            > p:nth-of-type(1) { grid-column: 2; grid-row: 1; align-self: start; }
-        }
-
-        // Date: a pill.
-        > p:nth-of-type(1) {
-            justify-self: start;
-            padding: .2rem .75rem;
-            border-radius: 999px;
-            font-size: .82rem;
-            font-weight: 600;
-            white-space: nowrap;
-            color: var(--cv-accent-ink);
-            background: color-mix(in srgb, var(--cv-accent) 11%, transparent);
-            font-variant-numeric: tabular-nums;
-        }
-        // Organisation.
-        > p:nth-of-type(2) {
-            font-weight: 600;
-            color: var(--cv-accent-ink);
+            > .badge-pill { grid-area: 1 / 2; }
         }
     }
-
     header + p { color: var(--fg-muted); }
 
     .collapsible ul {
-        display: grid;
-        gap: .5rem;
-        padding-block-start: 1rem;
-
-        li {
-            position: relative;
-            padding-inline-start: 1.25rem;
-            line-height: 1.55;
-        }
-        li::before {
-            content: "";
-            position: absolute;
-            inset-inline-start: 0;
-            inset-block-start: .65em;
-            inline-size: .45rem;
-            block-size: .45rem;
-            border-radius: 50%;
-            background: var(--cv-accent);
-        }
+        padding: var(--size-md) 0 0 var(--size-md-up);
+        list-style: disc;
+        li::marker { color: var(--color-accent); }
     }
-
-    [data-ln-toggle-for] {
-        margin-block-start: .75rem;
-        margin-inline-start: -.6rem;
-        color: var(--cv-accent-ink);
-    }
+    [data-ln-toggle-for] { margin: var(--size-sm-up) 0 0 calc(-1 * var(--size-sm)); }
 }

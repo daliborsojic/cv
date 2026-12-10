@@ -1,20 +1,17 @@
 // =============================================================
 // Dalibor Shojikj — CV site
-// Entry point: ln-ashlar presentation layer + project sections.
-// Rules: no single-use classes in HTML (style through section
-// IDs + semantic children), no inline styles, compositor-only
-// motion, every animation behind motion-safe.
+// Ashlar landing layer + project tokens + per-section deltas.
+// Ashlar first: its classes in the HTML (hero-*, section-*, badge-pill,
+// kicker, checklist, cta-box, btn-*) and its mixins here (stat-item,
+// feature-card, chip, icon-tile, glow-hover, scroll-*). Project CSS only
+// adds what ashlar does not own. Accents are data-theme islands.
 // =============================================================
 
-// Full presentation stylesheet (core + theme + landing + new
-// ln-reveal / ln-marquee / ln-typewriter / scroll modules).
-@use "@livenetworks/ashlar/theme/ln-ashlar-landing";
+@use "@livenetworks/ashlar/theme/ashlar-landing";
 
 @use "fonts";
 @use "tokens";
 @use "base";
-@use "ambient";
-@use "header";
 
 @use "sections/hero";
 @use "sections/affiliations";
@@ -27,4 +24,3 @@
 @use "sections/credentials";
 @use "sections/talks";
 @use "sections/contact";
-@use "sections/footer";

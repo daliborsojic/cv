@@ -1,39 +1,38 @@
-// Project tokens. Ashlar declares its values at zero specificity
-// (:where), so plain :root declarations here win without hacks.
-// Palette from the reference: warm paper canvas, ink text, and
-// three brand accents (blue / red / amber).
+// Project tokens. Ashlar declares its values at zero specificity (:where),
+// so plain :root declarations win without hacks.
+
+:root,
+[data-theme="blue"] { --brand-primary: 213 62% 42%; }
 
 :root {
-    // Brand → ashlar accent (bare HSL triplets, ashlar composes alpha).
-    --brand-primary:   213 62% 42%;
-    --brand-secondary: 4 68% 48%;
+    --brand-secondary: 4 68% 47%;
 
-    // Surfaces
-    --bg-base:     hsl(40 33% 96%);   // paper
-    --bg-elevated: hsl(0 0% 100%);    // cards
-    --bg-hover:    hsl(38 30% 92%);
+    // Surfaces: warm paper canvas, white cards, sand bands, ink text.
+    --bg-base:       hsl(40 33% 96%);
+    --bg-elevated:   hsl(0 0% 100%);
+    --bg-hover:      hsl(38 30% 92%);
+    --bg-sunken:     hsl(38 28% 92%);
     --border-subtle: hsl(36 22% 87%);
-    --fg-default:  hsl(228 18% 10%);  // ink
-    --fg-muted:    hsl(225 8% 36%);
+    --fg-default:    hsl(228 18% 10%);
+    --fg-muted:      hsl(225 8% 36%);
 
-    --font-sans: "Onest Variable", "Onest", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-display: "Unbounded Variable", "Unbounded", system-ui, sans-serif;
+    // Type: the landing bundle ships the app's 14px body; a CV reads larger.
+    --font-sans:    "Onest Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Unbounded Variable", system-ui, sans-serif;
+    --text-body-md: 1.0625rem;
+    --lh-body-md:   1.7;
 
-    // Project accents
-    --cv-blue:  hsl(213 62% 42%);
-    --cv-red:   hsl(4 68% 47%);
-    --cv-amber: hsl(34 88% 52%);
-    --cv-amber-ink: hsl(30 85% 33%);   // amber for text: 4.5:1+ on paper
-    --cv-ink:   hsl(228 18% 10%);
-    --cv-sand:  hsl(38 28% 92%);       // alternate bands, stat tiles
-    --cv-line:  hsl(36 18% 82%);
+    // Brand trio — decoration only (logo dots, rail, rings, progress line).
+    --cv-blue:     hsl(213 62% 42%);
+    --cv-red:      hsl(4 68% 47%);
+    --cv-amber:    hsl(34 88% 52%);
     --cv-gradient: linear-gradient(90deg, var(--cv-blue), var(--cv-red), var(--cv-amber));
-    --cv-shadow: 0 1px 2px hsl(30 30% 20% / .04), 0 12px 32px -12px hsl(30 30% 20% / .14);
-    --cv-radius: 1.5rem;
+    --cv-ring:     conic-gradient(var(--cv-blue), var(--cv-red), var(--cv-amber), var(--cv-blue));
 }
 
-// data-accent picks the accent of a card / pill / row.
-[data-accent="blue"]  { --cv-accent: var(--cv-blue);  --cv-accent-ink: var(--cv-blue); }
-[data-accent="red"]   { --cv-accent: var(--cv-red);   --cv-accent-ink: var(--cv-red); }
-[data-accent="amber"] { --cv-accent: var(--cv-amber); --cv-accent-ink: var(--cv-amber-ink); }
-[data-accent="ink"]   { --cv-accent: hsl(190 60% 32%); --cv-accent-ink: hsl(190 60% 28%); }
+// Accent islands. data-theme rebinds the brand, so every ashlar recipe in
+// the subtree (buttons, links, chips, pills, icon tiles, cards) follows.
+// Lightness is solved for text on the accent's own pill tint (4.5:1+).
+[data-theme="red"]   { --brand-primary: 4 68% 43%; }
+[data-theme="amber"] { --brand-primary: 30 85% 31%; }
+[data-theme="teal"]  { --brand-primary: 190 60% 30%; }
