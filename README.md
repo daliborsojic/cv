@@ -1,6 +1,6 @@
 # dalibor-cv
 
-Personal CV site (MK + EN), static HTML on ln-ashlar.
+Personal CV site (MK + EN), static HTML built with [Ashlar](https://ashlar.software) ([GitHub](https://github.com/livenetworks/ln-ashlar)) — a zero-dependency frontend library for long-lived enterprise applications.
 
 Live: <https://dalibor-sojic.live.net.mk> ([EN](https://dalibor-sojic.live.net.mk/en/)) · Full brief: [SPEC.md](SPEC.md)
 
