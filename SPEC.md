@@ -118,10 +118,10 @@ Live Networks" never goes stale). The build fails if a token is left over.
 
 The site needs ashlar's landing layer (SCSS entry `theme/ashlar-landing`,
 bundle `dist/ashlar.iife.js`) with the print-safe `ln-reveal`: its armed state
-is scoped to `screen`. That ships in **v2.7.1**; with v2.7.0 every section the
+is scoped to `screen`. That ships in **v2.8.0**; with v2.7.0 every section the
 reader has not scrolled to prints blank.
 `package.json` points at the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`); switch once v2.7.1 is on npm.
+(`file:../../../../../laragon/www/ln-ashlar`); switch once v2.8.0 is on npm.
 
 ---
 
@@ -223,7 +223,7 @@ Open:
 
 ## 6. Release order
 
-1. Publish ashlar v2.7.1, then bump `@livenetworks/ashlar` from the local link
+1. Publish ashlar v2.8.0, then bump `@livenetworks/ashlar` from the local link
    to it.
 2. Set config tokens, `npm run build`, deploy `dist/`.
 3. SEO validation (§4).

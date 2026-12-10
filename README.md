@@ -1,6 +1,8 @@
 # dalibor-cv
 
-Personal CV site (MK + EN), static HTML on ln-ashlar. Full brief: [SPEC.md](SPEC.md).
+Personal CV site (MK + EN), static HTML on ln-ashlar.
+
+Live: <https://dalibor-sojic.live.net.mk> ([EN](https://dalibor-sojic.live.net.mk/en/)) · Full brief: [SPEC.md](SPEC.md)
 
 ```bash
 npm install
@@ -35,7 +37,7 @@ stops Pages from answering unknown URLs with the home page.
 `/` = MK, `/en/` = EN.
 
 `@livenetworks/ashlar` is linked to the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`). Keep the link until v2.7.1
+(`file:../../../../../laragon/www/ln-ashlar`). Keep the link until v2.8.0
 is on npm: printing the page needs its `screen`-only `ln-reveal` rule. Rebuild ashlar
 (`node scripts/build.mjs` in its repo) before `npm run build` here when you
 change it.
