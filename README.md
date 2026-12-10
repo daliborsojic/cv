@@ -35,9 +35,3 @@ Then Custom domains → add the domain set as `SITE_URL`.
 stops Pages from answering unknown URLs with the home page.
 
 `/` = MK, `/en/` = EN.
-
-`@livenetworks/ashlar` is linked to the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`). Keep the link until v2.8.0
-is on npm: printing the page needs its `screen`-only `ln-reveal` rule. Rebuild ashlar
-(`node scripts/build.mjs` in its repo) before `npm run build` here when you
-change it.
