@@ -1,0 +1,78 @@
+@use "@livenetworks/ashlar/theme/config/mixins" as *;
+@use "@livenetworks/ashlar/theme/presentation/scroll" as *;
+
+.site-header {
+    background-color: color-mix(in srgb, var(--bg-base) 82%, transparent);
+    border-bottom-color: transparent;
+
+    // Reading progress along the top edge (CSS scroll timeline).
+    &::after {
+        @include scroll-progress(var(--cv-gradient), 3px);
+        inset-block-start: 0;
+        inset-block-end: auto;
+    }
+
+    .nav-brand {
+        gap: .7rem;
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 700;
+        letter-spacing: -.02em;
+    }
+
+    .nav-menu {
+        gap: .25rem;
+
+        .nav-link {
+            padding: .55rem 1rem;
+            border-radius: 999px;
+            font-size: .95rem;
+            font-weight: 500;
+            color: var(--color-fg);
+        }
+        .nav-link[aria-current]:not([aria-current="false"]) {
+            color: var(--cv-blue);
+            background: var(--bg-hover);
+        }
+
+        // Contact is the call to action: an ink pill.
+        li:last-child .nav-link {
+            margin-inline-start: .35rem;
+            color: #fff;
+            background: var(--cv-ink);
+            font-weight: 600;
+
+            &:hover { background: hsl(228 18% 20%); }
+            &[aria-current]:not([aria-current="false"]) { background: var(--cv-blue); color: #fff; }
+        }
+    }
+
+    // Language switch: a round chip.
+    .nav-actions > a.btn {
+        --btn-padding-x: 0;
+        inline-size: 2.75rem;
+        block-size: 2.75rem;
+        justify-content: center;
+        border: 1px solid var(--cv-line);
+        background: var(--bg-elevated);
+        font-weight: 700;
+        font-size: .8rem;
+    }
+}
+
+// Scrolled state: border + soft shadow after the first 40px (scroll timeline).
+@supports (animation-timeline: scroll()) {
+    @include motion-safe {
+        .site-header {
+            animation: cv-header-lift linear both;
+            animation-timeline: scroll(root block);
+            animation-range: 0 40px;
+        }
+    }
+}
+@keyframes cv-header-lift {
+    to {
+        border-bottom-color: var(--border-subtle);
+        box-shadow: 0 6px 24px -18px hsl(30 30% 20% / .5);
+    }
+}

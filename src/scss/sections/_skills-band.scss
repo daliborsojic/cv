@@ -1,0 +1,43 @@
+@use "@livenetworks/ashlar/theme/config/mixins" as *;
+
+// Ink band with an endless row of focus areas (ln-marquee).
+#skills-band {
+    --ln-marquee-gap: clamp(1.5rem, 3vw, 2.75rem);
+    --ln-marquee-duration: 55s;
+
+    overflow: hidden;
+    padding-block: clamp(1.1rem, 2.2vw, 1.6rem);
+    background: var(--cv-ink);
+    color: hsl(40 33% 96%);
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: var(--ln-marquee-gap);
+        font-family: var(--font-display);
+        font-size: clamp(1.05rem, 1.9vw, 1.5rem);
+        font-weight: 600;
+        letter-spacing: -.02em;
+        white-space: nowrap;
+
+        // Separator dot after every item. Three colours repeat, and the item
+        // count is a multiple of 3, so the clones continue the pattern.
+        &::after {
+            content: "";
+            inline-size: .55rem;
+            block-size: .55rem;
+            border-radius: 50%;
+            background: hsl(213 85% 66%);
+        }
+        &:nth-child(3n + 2)::after { background: hsl(4 85% 64%); }
+        &:nth-child(3n)::after     { background: var(--cv-amber); }
+    }
+
+    // Without JS (or with reduced motion) it is a centred, wrapping list.
+    @media (scripting: none) {
+        ul { flex-wrap: wrap; inline-size: auto; justify-content: center; row-gap: .75rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+        ul { justify-content: center; row-gap: .75rem; padding-inline: 1rem; }
+    }
+}

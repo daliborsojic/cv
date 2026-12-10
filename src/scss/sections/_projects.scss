@@ -1,0 +1,138 @@
+@use "@livenetworks/ashlar/theme/config/mixins" as *;
+@use "../kit" as *;
+
+// Two project cards: a coloured panel (header) next to stats, highlights
+// and the link.
+#projects .landing-container > ul {
+    display: grid;
+    gap: clamp(1.5rem, 3vw, 2.25rem);
+
+    > li {
+        @include cv-card(2rem);
+        display: grid;
+        gap: 1.75rem;
+        padding: clamp(.75rem, 1.5vw, 1rem);
+        padding-block-end: clamp(1.5rem, 3vw, 2.25rem);
+
+        @include mq-up(lg) {
+            grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+            grid-template-rows: auto 1fr auto;
+            column-gap: clamp(1.75rem, 3.5vw, 3rem);
+            padding-block-end: clamp(.75rem, 1.5vw, 1rem);
+            padding-inline-end: clamp(1.5rem, 3vw, 2.5rem);
+
+            > header { grid-row: 1 / -1; }
+            > :not(header) { grid-column: 2; }
+            > ul:first-of-type { margin-block-start: clamp(1rem, 2.5vw, 2rem); }
+            > p:last-child { margin-block-end: clamp(1rem, 2.5vw, 2rem); }
+        }
+        > :not(header) { padding-inline: clamp(.75rem, 1.5vw, 1rem); }
+        @include mq-up(lg) { > :not(header) { padding-inline: 0; } }
+    }
+
+    // Accent panel.
+    > li > header {
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding: clamp(1.5rem, 3.5vw, 2.75rem);
+        border-radius: 1.5rem;
+        color: #fff;
+        background:
+            radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, #fff 22%, transparent), transparent 55%),
+            linear-gradient(150deg, var(--cv-accent), color-mix(in srgb, var(--cv-accent) 55%, var(--cv-ink)));
+
+        // Faint dot grid in the corner.
+        &::after {
+            content: "";
+            position: absolute;
+            inset-block-end: -1rem;
+            inset-inline-end: -1rem;
+            inline-size: 12rem;
+            block-size: 9rem;
+            background: radial-gradient(circle, hsl(0 0% 100% / .22) 1.5px, transparent 2px) 0 0 / 1.1rem 1.1rem;
+            pointer-events: none;
+        }
+
+        > p:first-child {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            align-self: flex-start;
+            padding: .35rem .85rem;
+            border-radius: 999px;
+            font-size: .85rem;
+            font-weight: 600;
+            background: hsl(0 0% 100% / .16);
+            .ln-icon { inline-size: 1rem; block-size: 1rem; }
+        }
+        h3 {
+            color: #fff;
+            font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+            font-weight: 750;
+            letter-spacing: -.04em;
+            line-height: 1.05;
+        }
+        > p:not(:first-child) {
+            color: hsl(0 0% 100% / .86);
+            line-height: 1.65;
+        }
+        .tag-list { margin-block-start: auto; padding-block-start: .5rem; }
+        .tag-list > li {
+            border-color: hsl(0 0% 100% / .28);
+            background: hsl(0 0% 100% / .1);
+            color: #fff;
+        }
+    }
+
+    // Three stat tiles.
+    > li > ul:not(.check-list) {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: .75rem;
+
+        > li {
+            display: grid;
+            gap: .2rem;
+            padding: 1rem 1.1rem;
+            border-radius: 1.1rem;
+            background: var(--cv-sand);
+            line-height: 1.3;
+        }
+        strong {
+            font-family: var(--font-display);
+            font-size: clamp(1.4rem, 2.4vw, 1.85rem);
+            font-weight: 750;
+            letter-spacing: -.04em;
+            color: var(--cv-accent-ink);
+        }
+        span { font-size: .82rem; color: var(--fg-muted); }
+    }
+
+    .check-list { grid-template-columns: 1fr; }
+
+    > li > p:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem 1.75rem;
+    }
+
+    > li > p:last-child a {
+        font-weight: 650;
+        color: var(--cv-accent-ink);
+        text-decoration: none;
+
+        .ln-icon {
+            display: inline-block;
+            inline-size: 1.1rem;
+            block-size: 1.1rem;
+            margin-inline-start: .35rem;
+            vertical-align: -.2em;
+            transition: transform .25s ease;
+        }
+        &:hover .ln-icon { transform: translateX(4px); }
+        &:hover { text-decoration: underline; text-underline-offset: .25em; }
+    }
+}

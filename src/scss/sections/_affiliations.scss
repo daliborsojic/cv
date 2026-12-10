@@ -1,0 +1,58 @@
+@use "@livenetworks/ashlar/theme/config/mixins" as *;
+
+// "Founder, author and certified by" — a quiet strip of names under the hero.
+#affiliations {
+    border-block: 1px solid var(--cv-line);
+
+    h2 {
+        margin-block-end: 1.75rem;
+        font-family: var(--font-sans);
+        font-size: .8rem;
+        font-weight: 600;
+        letter-spacing: .14em;
+        text-transform: uppercase;
+        text-align: center;
+        color: var(--fg-muted);
+    }
+
+    ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: end;
+        gap: 1.5rem clamp(2rem, 5vw, 4rem);
+    }
+
+    li {
+        display: grid;
+        justify-items: center;
+        line-height: 1.25;
+        transition: opacity .3s ease;
+    }
+
+    strong {
+        font-family: var(--font-display);
+        font-size: clamp(1.1rem, 1.6vw, 1.35rem);
+        font-weight: 700;
+        letter-spacing: -.03em;
+        color: var(--color-fg);
+    }
+
+    // Partner logo in place of a name; sized to sit with the wordmarks.
+    strong img {
+        display: block;
+        inline-size: auto;
+        block-size: 2.05rem;
+        margin-block-end: .1rem;
+    }
+
+    span {
+        font-size: .8rem;
+        color: var(--fg-muted);
+    }
+
+    // Hovering one name quiets the others.
+    @media (hover: hover) {
+        ul:hover li:not(:hover) { opacity: .45; }
+    }
+}

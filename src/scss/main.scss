@@ -1,0 +1,30 @@
+// =============================================================
+// Dalibor Shojikj — CV site
+// Entry point: ln-ashlar presentation layer + project sections.
+// Rules: no single-use classes in HTML (style through section
+// IDs + semantic children), no inline styles, compositor-only
+// motion, every animation behind motion-safe.
+// =============================================================
+
+// Full presentation stylesheet (core + theme + landing + new
+// ln-reveal / ln-marquee / ln-typewriter / scroll modules).
+@use "@livenetworks/ashlar/theme/ln-ashlar-landing";
+
+@use "fonts";
+@use "tokens";
+@use "base";
+@use "ambient";
+@use "header";
+
+@use "sections/hero";
+@use "sections/affiliations";
+@use "sections/about";
+@use "sections/skills-band";
+@use "sections/projects";
+@use "sections/experience";
+@use "sections/services";
+@use "sections/skills";
+@use "sections/credentials";
+@use "sections/talks";
+@use "sections/contact";
+@use "sections/footer";

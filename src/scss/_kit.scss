@@ -1,0 +1,26 @@
+// Project mixins shared by the section partials.
+
+// White card on the paper canvas.
+@mixin cv-card($radius: var(--cv-radius)) {
+    border-radius: $radius;
+    background: var(--bg-elevated);
+    box-shadow: var(--cv-shadow);
+}
+
+// Lift on hover (transform only; ln-reveal animates `translate`, so the
+// two never fight).
+@mixin cv-lift {
+    transition: transform .3s cubic-bezier(.2, .7, .2, 1), box-shadow .3s ease;
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 1px 2px hsl(30 30% 20% / .05), 0 22px 44px -18px hsl(30 30% 20% / .22);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        &:hover { transform: none; }
+    }
+}
+
+// Alternate sand band behind a section.
+@mixin cv-band {
+    background: var(--cv-sand);
+}

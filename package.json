@@ -1,0 +1,21 @@
+{
+  "name": "dalibor-cv",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static, SEO-ready personal CV site (MK + EN) built on ln-ashlar",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "watch": "node scripts/build.mjs --watch",
+    "serve": "npx --yes serve dist",
+    "shoot": "node scripts/shoot.mjs"
+  },
+  "dependencies": {
+    "@livenetworks/ashlar": "file:../../../../../laragon/www/ln-ashlar"
+  },
+  "devDependencies": {
+    "@fontsource-variable/onest": "^5.3.2",
+    "@fontsource-variable/unbounded": "^5.3.1",
+    "sass": "^1.109.0"
+  }
+}

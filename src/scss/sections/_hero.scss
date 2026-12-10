@@ -1,0 +1,278 @@
+@use "@livenetworks/ashlar/theme/config/mixins" as *;
+
+#hero {
+    display: grid;
+    align-items: center;
+    min-block-size: calc(100svh - 4.25rem);
+    padding-block: clamp(3rem, 7vw, 5.5rem) clamp(5rem, 9vw, 7rem);
+    overflow: visible;
+
+    // Red glow under the hero (third ambient blob).
+    &::before {
+        content: "";
+        position: absolute;
+        z-index: -1;
+        inset-block-end: -8rem;
+        inset-inline-start: 38%;
+        inline-size: 34rem;
+        block-size: 26rem;
+        border-radius: 50%;
+        background: color-mix(in srgb, var(--cv-red) 18%, transparent);
+        filter: blur(80px);
+        pointer-events: none;
+    }
+
+    .split-layout {
+        grid-template-columns: 1fr;
+        @include mq-up(lg) { grid-template-columns: 1.15fr .85fr; }
+    }
+
+    // ---- Text column ----
+    header > .eyebrow {
+        gap: .6rem;
+        padding: .55rem 1.1rem;
+        font-size: 1rem;
+        font-weight: 600;
+        color: var(--color-fg);
+        background: var(--bg-elevated);
+        box-shadow: var(--cv-shadow);
+    }
+
+    h1 {
+        margin-block: 1.5rem 1.25rem;
+        font-size: clamp(3.1rem, 8.2vw, 6.75rem);
+        line-height: .95;
+        font-weight: 750;
+        letter-spacing: -.045em;
+
+        span { display: block; }
+        span:last-child {
+            padding-block-end: .08em;
+            background: linear-gradient(90deg, var(--cv-red), hsl(32 90% 50%));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+    }
+
+    // Rotating role (ln-typewriter). Without JS: the roles as one line.
+    [data-ln-typewriter] {
+        min-block-size: 1.35em;
+        margin-block-end: 1.25rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.15rem, 2vw, 1.6rem);
+        font-weight: 650;
+        letter-spacing: -.02em;
+        line-height: 1.35;
+        --ln-typewriter-caret: var(--cv-red);
+
+        > li { display: inline; }
+    }
+    [data-ln-typewriter]:not([data-ln-typewriter="running"], [data-ln-typewriter="paused"]) > li + li::before {
+        content: " · ";
+        color: var(--fg-muted);
+    }
+
+    header > p:not(.eyebrow) {
+        max-inline-size: 36rem;
+        font-size: 1.15rem;
+        line-height: 1.7;
+        color: var(--fg-muted);
+    }
+
+    header > nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .85rem;
+        margin-block: 2.25rem 2.5rem;
+
+        .btn:not(.btn-ghost) {
+            --btn-padding-y: 1rem;
+            --btn-padding-x: 1.75rem;
+            box-shadow: 0 10px 24px -10px hsl(213 62% 42% / .7);
+        }
+        .btn-ghost {
+            --btn-padding-y: 1rem;
+            --btn-padding-x: 1.6rem;
+            --btn-bg: var(--bg-elevated);
+            --btn-bg-hover: var(--bg-elevated);
+            box-shadow: var(--cv-shadow);
+        }
+        .btn .ln-icon { transition: transform .25s ease; }
+        .btn-ghost:hover .ln-icon { transform: translateX(3px); }
+    }
+
+    // Three quick facts.
+    header > ul:last-child {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 1rem 2.5rem;
+
+        strong {
+            display: block;
+            font-family: var(--font-display);
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 750;
+            letter-spacing: -.03em;
+            line-height: 1.15;
+        }
+        li:nth-child(1) strong { color: var(--cv-blue); }
+        li:nth-child(2) strong { color: var(--cv-red); }
+        li:nth-child(3) strong { color: var(--cv-amber-ink); }
+        span { font-size: .9rem; color: var(--fg-muted); }
+    }
+
+    // ---- Portrait with orbit arcs and floating badges ----
+    figure {
+        position: relative;
+        justify-self: center;
+        margin: 2rem 0 0;
+        inline-size: min(26rem, 76vw);
+        aspect-ratio: 1;
+
+        img {
+            position: relative;
+            z-index: 1;
+            display: block;
+            inline-size: 100%;
+            block-size: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0 30px 60px -30px hsl(30 30% 20% / .45);
+        }
+
+        // Partial rings: conic gradient + ring mask. Amber (outer right),
+        // blue + red (lower left).
+        &::before,
+        &::after,
+        > ul::before {
+            content: "";
+            position: absolute;
+            border-radius: 50%;
+            pointer-events: none;
+            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+                    mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
+        }
+        &::before {
+            inset: -4%;
+            background: conic-gradient(from 10deg, var(--cv-amber) 0 30%, transparent 0);
+        }
+        &::after {
+            inset: -13%;
+            background: conic-gradient(from 190deg, var(--cv-blue) 0 26%, transparent 0);
+        }
+        > ul::before {
+            inset: -8.5%;
+            background: conic-gradient(from 200deg, var(--cv-red) 0 21%, transparent 0);
+        }
+
+        > ul > li {
+            position: absolute;
+            z-index: 2;
+            display: grid;
+            grid-template-columns: auto 1fr;
+            column-gap: .75rem;
+            align-items: center;
+            padding: .7rem 1.1rem .7rem .7rem;
+            border-radius: 1.1rem;
+            background: var(--bg-elevated);
+            box-shadow: 0 18px 40px -16px hsl(30 30% 20% / .35);
+            font-size: .8rem;
+            line-height: 1.3;
+            white-space: nowrap;
+
+            .ln-icon {
+                grid-row: span 2;
+                inline-size: 2.4rem;
+                block-size: 2.4rem;
+                padding: .55rem;
+                border-radius: .75rem;
+                color: var(--cv-blue);
+                background: color-mix(in srgb, var(--cv-blue) 12%, transparent);
+            }
+            strong { font-family: var(--font-display); font-size: .85rem; font-weight: 650; }
+            span { color: var(--fg-muted); }
+        }
+        > ul > li:nth-child(1) { inset-block-start: 1%;  inset-inline-start: -16%; }
+        > ul > li:nth-child(2) { inset-block-end: 20%;   inset-inline-start: -26%; }
+        > ul > li:nth-child(3) { inset-block-end: -3%;   inset-inline-end: -12%; }
+        > ul > li:nth-child(2) .ln-icon { color: var(--cv-red);  background: color-mix(in srgb, var(--cv-red) 12%, transparent); }
+        > ul > li:nth-child(3) .ln-icon { color: var(--cv-amber-ink); background: color-mix(in srgb, var(--cv-amber) 18%, transparent); }
+    }
+
+    // Scroll cue: a mouse outline with a moving wheel.
+    > a {
+        position: absolute;
+        inset-block-end: 1.75rem;
+        inset-inline-start: 50%;
+        translate: -50% 0;
+        inline-size: 1.6rem;
+        block-size: 2.6rem;
+        border: 2px solid color-mix(in srgb, var(--color-fg) 35%, transparent);
+        border-radius: 1rem;
+
+        &::after {
+            content: "";
+            position: absolute;
+            inset-inline-start: 50%;
+            inset-block-start: .45rem;
+            inline-size: 3px;
+            block-size: .55rem;
+            translate: -50% 0;
+            border-radius: 2px;
+            background: currentColor;
+        }
+    }
+}
+
+// Narrow screens: badges flow under the portrait; the orbit arcs give way
+// to a gradient ring on the photo itself (padding + conic background).
+@include mq-down(md) {
+    #hero [data-ln-typewriter] { min-block-size: 2.7em; }
+    #hero figure {
+        aspect-ratio: auto;
+        margin-block-end: 1rem;
+        img {
+            aspect-ratio: 1;
+            block-size: auto;
+            padding: 5px;
+            background: conic-gradient(from 200deg, var(--cv-blue), var(--cv-red), var(--cv-amber), var(--cv-blue));
+        }
+        &::before, &::after, > ul::before { display: none; }
+        > ul { display: grid; gap: .6rem; margin-block-start: 1.75rem; }
+        > ul > li { position: static; }
+    }
+    #hero > a { display: none; }
+}
+
+// ---- Load-in sequence (once, compositor only) ----
+@include motion-safe {
+    #hero header > *,
+    #hero h1 span,
+    #hero figure {
+        animation: cv-rise .9s cubic-bezier(.2, .7, .2, 1) both;
+    }
+    #hero h1 { animation: none; }
+    #hero h1 span:nth-child(1)        { animation-delay: .08s; }
+    #hero h1 span:nth-child(2)        { animation-delay: .16s; }
+    #hero [data-ln-typewriter]        { animation-delay: .26s; }
+    #hero header > p:not(.eyebrow)    { animation-delay: .34s; }
+    #hero header > nav                { animation-delay: .42s; }
+    #hero header > ul:last-child      { animation-delay: .5s; }
+    #hero figure                      { animation: cv-pop 1.1s cubic-bezier(.2, .7, .2, 1) .15s both; }
+
+    #hero figure::before { animation: cv-spin 46s linear infinite; }
+    #hero figure::after  { animation: cv-spin 64s linear infinite reverse; }
+    #hero figure > ul::before { animation: cv-spin 54s linear infinite; }
+    #hero figure > ul > li { animation: cv-float 6s ease-in-out infinite alternate; }
+    #hero figure > ul > li:nth-child(2) { animation-delay: -2s; }
+    #hero figure > ul > li:nth-child(3) { animation-delay: -4s; }
+
+    #hero > a::after { animation: cv-wheel 1.8s ease-in-out infinite; }
+}
+
+@keyframes cv-rise  { from { opacity: 0; transform: translate3d(0, 1.5rem, 0); } }
+@keyframes cv-pop   { from { opacity: 0; transform: scale(.92); } }
+@keyframes cv-spin  { to { transform: rotate(1turn); } }
+@keyframes cv-float { to { transform: translate3d(0, -.7rem, 0); } }
+@keyframes cv-wheel { 50% { transform: translate3d(0, .55rem, 0); opacity: .25; } }
