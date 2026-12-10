@@ -4,12 +4,11 @@ Personal CV site (MK + EN), static HTML on ln-ashlar. Full brief: [SPEC.md](SPEC
 
 ```bash
 npm install
-# set SITE_URL and LINKEDIN_URL
+# set SITE_URL
 edit site.config.json
 npm run build        # → dist/
 npm run watch        # rebuild on change
 npm run serve        # preview dist/
-npm run shoot        # screenshots → shots/ (add -- --reduced, -- --nojs, -- --frames)
 ```
 
 ## Deploy (Cloudflare Pages)
@@ -36,11 +35,7 @@ stops Pages from answering unknown URLs with the home page.
 `/` = MK, `/en/` = EN.
 
 `@livenetworks/ashlar` is linked to the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`). The site needs v2.7.0 or later,
-which is on npm, so the link can be replaced with the published
-version (`npm i @livenetworks/ashlar@latest`). Rebuild ashlar
+(`file:../../../../../laragon/www/ln-ashlar`). Keep the link until v2.7.1
+is on npm: printing the page needs its `screen`-only `ln-reveal` rule. Rebuild ashlar
 (`node scripts/build.mjs` in its repo) before `npm run build` here when you
 change it.
-
-`npm run shoot` needs Chrome or Edge and `puppeteer-core`; it uses the copy in
-ln-ashlar's dev dependencies when this project has none.

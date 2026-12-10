@@ -2,17 +2,17 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
     <url>
-        <loc>https://example.com/</loc>
+        <loc>https://dalibor-sojic.live.net.mk/</loc>
         <lastmod>2026-12-10</lastmod>
-        <xhtml:link rel="alternate" hreflang="mk" href="https://example.com/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="mk" href="https://dalibor-sojic.live.net.mk/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dalibor-sojic.live.net.mk/en/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dalibor-sojic.live.net.mk/en/"/>
     </url>
     <url>
-        <loc>https://example.com/en/</loc>
+        <loc>https://dalibor-sojic.live.net.mk/en/</loc>
         <lastmod>2026-12-10</lastmod>
-        <xhtml:link rel="alternate" hreflang="mk" href="https://example.com/"/>
-        <xhtml:link rel="alternate" hreflang="en" href="https://example.com/en/"/>
-        <xhtml:link rel="alternate" hreflang="x-default" href="https://example.com/en/"/>
+        <xhtml:link rel="alternate" hreflang="mk" href="https://dalibor-sojic.live.net.mk/"/>
+        <xhtml:link rel="alternate" hreflang="en" href="https://dalibor-sojic.live.net.mk/en/"/>
+        <xhtml:link rel="alternate" hreflang="x-default" href="https://dalibor-sojic.live.net.mk/en/"/>
     </url>
 </urlset>

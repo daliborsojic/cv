@@ -5,11 +5,11 @@
 // tooltip bubbles (nowrap ::after) then widen the page on phones.
 html, body { overflow-x: clip; }
 
-h1, h2, h3, .nav-brand {
-    font-family: var(--font-display);
-    text-wrap: balance;
-}
-h3 { letter-spacing: -.02em; line-height: 1.3; }
+// Unbounded is wide: it carries the page and section titles; card titles (h3,
+// h4) stay in the text font, so narrow columns do not break them into 3 lines.
+h1, h2, .nav-brand { font-family: var(--font-display); }
+h1, h2, h3, h4 { text-wrap: balance; }
+h3, h4 { font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
 
 // Anchored sections land below the sticky header.
 main [id] { scroll-margin-top: 5rem; }
@@ -23,6 +23,8 @@ main [id] { scroll-margin-top: 5rem; }
     text-underline-offset: .2em;
     cursor: help;
 }
+// Titles and big numbers keep the tooltip but not the dotted line.
+:where(h1, h2, h3, h4, strong) abbr[data-ln-tooltip] { text-decoration: none; }
 .ln-tooltip { white-space: normal; text-wrap: balance; }   // long expansions wrap
 
 // ---- Project primitives (2+ uses) ---------------------------------------
@@ -38,16 +40,11 @@ main [id] { scroll-margin-top: 5rem; }
     &:focus { inset-block-start: 1rem; }
 }
 
-// The three coloured dots of the logo — one element, three gradients.
-// Always a flex item (brand link, .badge-pill), so no display needed.
-.brand-dots {
+// Personal brand mark (sprig of acacia) inside header & footer .nav-brand.
+.nav-brand > svg {
     flex-shrink: 0;
-    inline-size: 2.6em;
-    block-size: .7em;
-    background:
-        radial-gradient(circle closest-side, var(--cv-blue) 96%, transparent) 0 50% / .7em .7em no-repeat,
-        radial-gradient(circle closest-side, var(--cv-red) 96%, transparent) 50% 50% / .7em .7em no-repeat,
-        radial-gradient(circle closest-side, var(--cv-amber) 96%, transparent) 100% 50% / .7em .7em no-repeat;
+    inline-size: 1.45em;
+    block-size: 1.45em;
 }
 
 // Ashlar's own .btn-hero look: its landing bundle loads .btn later, which
@@ -71,10 +68,17 @@ main [id] { scroll-margin-top: 5rem; }
 [data-ln-toggle-for][aria-expanded="true"] > span:first-child { display: none; }
 [data-ln-toggle-for][aria-expanded="true"] > span + span { display: inline; }
 
+// Outbound arrow after a link's text: sized to the line, quieter than it.
+a > svg.ln-icon:has(use[href="#ln-icon-arrow-up-right"]) {
+    --icon-size: 1em;
+    vertical-align: -.1em;
+    opacity: .65;
+}
+
 // Without JS, collapsibles stay open and their triggers are pointless.
 @media (scripting: none) {
     .collapsible { grid-template-rows: 1fr; }
-    [data-ln-toggle-for] { display: none; }
+    [data-ln-toggle-for], [data-cv-print] { display: none; }
 }
 
 // ---- Header & footer -----------------------------------------------------

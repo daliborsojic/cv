@@ -6,7 +6,9 @@
 // (timeline-progress); each marker lights up in its role's accent as the
 // role crosses the line (scroll-lit → --ln-lit). Without scroll timelines,
 // or with reduced motion, the rail is full and every marker lit.
-#experience ol {
+#experience .section-header .btn { margin-block-start: var(--size-sm); }
+
+#experience .landing-container > ol {
     --rail-indent: clamp(3rem, 6vw, 4.25rem);
     @include timeline-progress(
         $inset-inline-start: .95rem,
@@ -56,10 +58,23 @@
     }
     header + p { color: var(--fg-muted); }
 
+    // Early roles: one card, each role a row of the nested list.
+    .collapsible ol { padding: 0; }   // in line with the card's own text
+    .collapsible ol > li {
+        margin-block-start: var(--size-md-up);
+        padding-block-start: var(--size-md-up);
+        border-block-start: var(--border-width) solid var(--color-border);
+        h4 { margin: 0; }
+    }
+
     .collapsible ul {
         padding: var(--size-md) 0 0 var(--size-md-up);
         list-style: disc;
         li::marker { color: var(--color-accent); }
     }
-    [data-ln-toggle-for] { margin: var(--size-sm-up) 0 0 calc(-1 * var(--size-sm)); }
+    [data-ln-toggle-for] {
+        --btn-fg: var(--color-accent);
+        --btn-fg-hover: var(--color-accent);
+        margin: var(--size-sm-up) 0 0 calc(-1 * var(--size-sm-up));
+    }
 }

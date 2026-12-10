@@ -1,0 +1,86 @@
+// Print / "Save as PDF": the page as an A4 CV. Everything is sized in rem, so
+// one root size scales it; tokens flatten the surfaces and the dark islands,
+// because browsers drop backgrounds when printing.
+// ln-reveal hides nothing in print (ashlar scopes its armed state to screen).
+@page { size: A4; margin: 14mm 15mm; }
+
+@media print {
+    html { font-size: 11.5px; }
+
+    :root {
+        --bg-base:            #fff;
+        --bg-sunken:          #fff;
+        --section-spacing-y:  1.5rem;
+        --container-padding-x: 0;
+        --text-hero:          3.2rem;
+        --text-section-title: 1.7rem;
+        --text-lead:          1.1rem;
+        --lh-lead:            1.5;
+        --lh-body-md:         1.5;
+    }
+    [data-mode="dark"] {
+        --brand-primary:   213 62% 42%;
+        --brand-secondary: 4 68% 47%;
+        --bg-base:         #fff;
+        --bg-elevated:     #fff;
+        --border-subtle:   hsl(36 22% 87%);
+        --border-strong:   hsl(36 12% 70%);
+        --fg-default:      hsl(228 18% 10%);
+        --fg-muted:        hsl(225 8% 36%);
+    }
+
+    // Navigation, controls and what only moves or repeats on screen.
+    .site-header, .site-footer, .skip-link,
+    .hero-actions, #hero > a, #hero [data-ln-typewriter], #hero figure > ul,
+    #hero .badge-pill, #affiliations, #metrics, #skills-band,
+    [data-ln-toggle-for], [data-cv-print] { display: none; }
+    .collapsible:not(.site-header *) { grid-template-rows: 1fr; }
+
+    // Gradient text is a clipped background: without it the surname vanishes.
+    .text-gradient { background: none; -webkit-text-fill-color: currentColor; color: inherit; }
+
+    // Cards: a hairline, no lift. A card or a title never splits from its text.
+    main :is(li, section, .cta-box, .btn) { box-shadow: none !important; }
+    main abbr { text-decoration: none !important; }
+    #certifications li > abbr { print-color-adjust: exact; }   // white text on its accent
+    .section-header { margin-block-end: 1rem; }
+    h1, h2, h3, h4, .section-header, #experience header { break-after: avoid; }
+    li, .cta-box, #partners { break-inside: avoid; }
+    .eyebrow { margin: 0; }
+
+    // Name left, portrait right.
+    #hero { display: block; min-block-size: 0; padding: 0; }
+    #hero .split-layout { grid-template-columns: 1fr auto; gap: 2rem; }
+    #hero h1 { margin-block-start: 0; }
+    #hero .hero-lead { margin: 0; }
+    #hero figure {
+        inline-size: 11rem;
+        margin: 0;
+        &::before, &::after { display: none; }
+        img { padding: 0; background: none; box-shadow: none; }
+    }
+    #about .split-layout { display: block; }
+
+    // Project cards: the accent panel becomes a plain heading block.
+    #projects .landing-container > ul > li {
+        display: block;
+        padding: 1rem 1.25rem;
+        > * { margin: 0 0 .75rem; }
+        > header { --color-fg: var(--fg-default); padding: 0; gap: .5rem; background: none; }
+        > header .tag-list { margin: 0; }
+    }
+    #projects h3 { font-size: 1.5rem; }
+
+    // Timeline: no rail, the cards use the full width.
+    #experience .landing-container > ol {
+        --rail-indent: 0;
+        gap: .75rem;
+        &::before, &::after, > li::before { display: none; }
+    }
+    #experience header { grid-template-columns: 1fr auto; > .badge-pill { grid-area: 1 / 2; } }
+
+    .grid-2, .grid-4, .grid-3, #certifications ol { grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .grid-3 { grid-template-columns: 1fr; }
+
+    #contact .cta-box { padding: 1.25rem; &::before, &::after { display: none; } > picture { display: none; } }
+}

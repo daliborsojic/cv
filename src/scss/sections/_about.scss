@@ -1,10 +1,8 @@
 @use "@livenetworks/ashlar/theme/config/mixins" as *;
 @use "@livenetworks/ashlar/theme/presentation/stats" as *;
 
-#about .split-layout { align-items: start; }
-
-// Three ashlar stat tiles in a staggered 2-column grid; the last one is a
-// dark island (data-mode="dark") with a gradient number (.text-gradient).
+// Three ashlar stat tiles: two side by side, the last one across both columns
+// as a dark island (data-mode="dark") with a gradient number (.text-gradient).
 #metrics {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -17,11 +15,9 @@
         min-block-size: clamp(8.5rem, 16vw, 11rem);
         text-align: start;
 
-        strong { font-family: var(--font-display); color: var(--color-accent); }
+        // justify-self: the gradient spans the number, not the whole tile.
+        strong { justify-self: start; font-family: var(--font-display); color: var(--color-accent); }
         strong > data { display: inline; margin: 0; color: inherit; }   // the counter inside <strong>
     }
-    // The right column sits lower (offset, not translate: ln-reveal owns it).
-    @include mq-up(sm) {
-        > li:nth-child(even) { position: relative; inset-block-start: 2.5rem; }
-    }
+    > li:last-child { grid-column: 1 / -1; }
 }

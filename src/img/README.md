@@ -4,9 +4,9 @@
 |---|---|---|
 | Dalibor-Sojic.webp | 960×960 (shown at 480) | **real** portrait, LCP image — keep under ~80 KB |
 | Dalibor-Sojic.jpg | 960×960 | same crop, fallback for browsers without WebP; also the JSON-LD `image` |
-| og-mk.jpg / og-en.jpg | 1200×630 | placeholder: social preview with name + title per language ("Креатор на Ashlar" / "Creator of Ashlar") |
-| favicon.svg | — | three dots logo (final) |
-| apple-touch-icon.png | 180×180 | placeholder: three dots on paper background |
+| og-mk.jpg / og-en.jpg | 1200×630 | social preview: name, roles and the portrait, per language |
+| favicon.svg | — | sprig of acacia personal mark, ink + amber (light/dark aware) |
+| apple-touch-icon.png | 180×180 | sprig of acacia mark on warm paper background |
 
 The portrait is a square crop of an event photo (blue blazer, light wall,
 3712×5568 original). Both pages show it through `<picture>` (WebP source,

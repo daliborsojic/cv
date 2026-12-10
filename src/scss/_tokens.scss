@@ -22,12 +22,19 @@
     --text-body-md: 1.0625rem;
     --lh-body-md:   1.7;
 
-    // Brand trio — decoration only (logo dots, rail, rings, progress line).
+    // Brand trio — decoration only (acacia mark, rail, rings, progress line).
     --cv-blue:     hsl(213 62% 42%);
     --cv-red:      hsl(4 68% 47%);
     --cv-amber:    hsl(34 88% 52%);
     --cv-gradient: linear-gradient(90deg, var(--cv-blue), var(--cv-red), var(--cv-amber));
     --cv-ring:     conic-gradient(var(--cv-blue), var(--cv-red), var(--cv-amber), var(--cv-blue));
+}
+
+// Dark islands: the same blue and red, lifted until they read as text on ink
+// (ashlar's own dark default is a sky blue, hue 199).
+[data-mode="dark"] {
+    --brand-primary:   213 92% 70%;
+    --brand-secondary: 4 85% 64%;
 }
 
 // Accent islands. data-theme rebinds the brand, so every ashlar recipe in

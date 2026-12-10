@@ -7,8 +7,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "watch": "node scripts/build.mjs --watch",
-    "serve": "npx --yes serve dist",
-    "shoot": "node scripts/shoot.mjs"
+    "serve": "npx --yes serve dist"
   },
   "dependencies": {
     "@livenetworks/ashlar": "file:../../../../../laragon/www/ln-ashlar"

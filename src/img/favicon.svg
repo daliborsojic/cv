@@ -1,1 +1,10 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><circle cx="9" cy="24" r="7.5" fill="#2860ab"/><circle cx="24" cy="24" r="7.5" fill="#c9372a"/><circle cx="39" cy="24" r="7.5" fill="#f19422"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
+    <style>
+        svg { color: hsl(228 18% 10%); --amber: hsl(34 88% 52%); }
+        @media (prefers-color-scheme: dark) {
+            svg { color: hsl(40 33% 96%); --amber: hsl(34 90% 56%); }
+        }
+    </style>
+    <path d="M4.24 26.63Q11.88 16.73 20.5 9.27A.45.45 0 0 1 21.1 9.93Q12.92 17.67 5.76 27.77A.95.95 0 0 1 4.24 26.63ZM7.7 21.1Q4.6 17.4 7.7 13.7Q10.8 17.4 7.7 21.1ZM10.1 23.1Q13 19.2 17.3 21.3Q14.5 25.2 10.1 23.1ZM12.6 15.6Q10.2 12 13.3 9Q15.7 12.6 12.6 15.6ZM14.8 17.6Q17.5 14.2 21.3 16.3Q18.6 19.7 14.8 17.6ZM17.5 10.9Q15.6 7.6 18.6 5.3Q20.5 8.6 17.5 10.9ZM19.4 12.7Q21.9 9.9 25.1 12Q22.6 14.8 19.4 12.7Z" fill="currentColor"/>
+    <path d="M21.6 8.9Q22 4.6 26.3 4.4Q25.9 8.7 21.6 8.9Z" fill="var(--amber)"/>
+</svg>

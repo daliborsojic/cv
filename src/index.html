@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="mk" data-mode="light">
+<html lang="mk" data-mode="light" data-ln-external-links-label="(се отвора во нов таб)">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -88,7 +88,12 @@
         <div class="landing-container">
             <nav class="site-nav" aria-label="Главна навигација">
                 <a href="#hero" class="nav-brand" data-ln-scroll>
-                    <span class="brand-dots" aria-hidden="true"></span>
+                    <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true">
+                        <g id="cv-acacia">
+                            <path d="M4.24 26.63Q11.88 16.73 20.5 9.27A.45.45 0 0 1 21.1 9.93Q12.92 17.67 5.76 27.77A.95.95 0 0 1 4.24 26.63ZM7.7 21.1Q4.6 17.4 7.7 13.7Q10.8 17.4 7.7 21.1ZM10.1 23.1Q13 19.2 17.3 21.3Q14.5 25.2 10.1 23.1ZM12.6 15.6Q10.2 12 13.3 9Q15.7 12.6 12.6 15.6ZM14.8 17.6Q17.5 14.2 21.3 16.3Q18.6 19.7 14.8 17.6ZM17.5 10.9Q15.6 7.6 18.6 5.3Q20.5 8.6 17.5 10.9ZM19.4 12.7Q21.9 9.9 25.1 12Q22.6 14.8 19.4 12.7Z" fill="currentColor"/>
+                            <path d="M21.6 8.9Q22 4.6 26.3 4.4Q25.9 8.7 21.6 8.9Z" fill="var(--cv-amber)"/>
+                        </g>
+                    </svg>
                     Далибор Шојиќ
                 </a>
                 <ul class="nav-menu" data-ln-scrollspy>
@@ -127,7 +132,7 @@
         <section id="hero" class="hero-section">
             <div class="landing-container split-layout">
                 <header>
-                    <p class="badge-pill"><span class="brand-dots" aria-hidden="true"></span> Здраво, јас сум</p>
+                    <p class="badge-pill"><span class="badge-dot" aria-hidden="true"></span> Здраво, јас сум</p>
                     <h1 class="hero-title">
                         <span>Далибор</span>
                         <span class="text-gradient">Шојиќ</span>
@@ -150,11 +155,6 @@
                             <svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-right"></use></svg>
                         </a>
                     </nav>
-                    <ul>
-                        <li><strong>20+</strong> <span>години во <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr></span></li>
-                        <li data-theme="red"><strong>3</strong> <span>сертификати за водечки аудитор</span></li>
-                        <li data-theme="amber"><strong>2016</strong> <span>основана Live Networks</span></li>
-                    </ul>
                 </header>
                 <figure>
                     <picture>
@@ -162,7 +162,7 @@
                         <img src="/img/Dalibor-Sojic.jpg" width="480" height="480" alt="Портрет на Далибор Шојиќ" fetchpriority="high">
                     </picture>
                     <ul>
-                        <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-shield-check"></use></svg> <strong>Lead Auditor</strong> <span><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 27001 · 42001 · 9001</span></li>
+                        <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-shield-check"></use></svg> <strong>Lead Auditor</strong> <span>ISO 27001 · 42001 · 9001</span></li>
                         <li data-theme="red"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-building"></use></svg> <strong>Live Networks од 2016</strong> <span>Основач и директор</span></li>
                         <li data-theme="amber"><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-code"></use></svg> <strong>Креатор на Ashlar</strong> <span>Open-source <abbr data-ln-tooltip title="Кориснички интерфејс">UI</abbr> библиотека</span></li>
                     </ul>
@@ -180,7 +180,7 @@
                     <li data-ln-reveal><strong><img src="/img/ashlar-emblem.png" width="96" height="96" alt=""> Ashlar</strong> <span>Open source</span></li>
                     <li data-ln-reveal><strong><img src="/img/watchguard.svg" width="104" height="30" alt="WatchGuard"></strong> <span>Партнер</span></li>
                     <li data-ln-reveal><strong>LRQA</strong> <span><abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 42001</span></li>
-                    <li data-ln-reveal><strong>Intertek</strong> <span><abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 27001</span></li>
+                    <li data-ln-reveal><strong>Intertek</strong> <span>ISO/IEC 27001</span></li>
                     <li data-ln-reveal><strong>RINA</strong> <span><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001</span></li>
                     <li data-ln-reveal><strong>Certiport</strong> <span>Cybersecurity</span></li>
                 </ul>
@@ -193,18 +193,18 @@
                 <header class="section-header" data-ln-reveal>
                     <p class="eyebrow">За мене</p>
                     <h2 class="section-title">Безбедност, архитектура и квалитет — во една личност</h2>
-                    <p class="section-lead">Над 20 години работам во <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> секторот: изработка на веб-апликации по мерка, сајбер безбедност, софтверска архитектура, <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr>, хостинг услуги и управување со <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> ризици.</p>
-                    <p class="section-lead">Како водечки аудитор за <abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 27001:2022, <abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001:2015 и <abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 42001 им помагам на организациите да постигнат усогласеност и да ги подобрат своите <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> процеси. Воведувам системи за управување со безбедност на информации (<abbr data-ln-tooltip title="Систем за управување со безбедност на информации">ISMS</abbr>), а како партнер на WatchGuard ги штитам мрежите на компаниите.</p>
+                    <p class="section-lead">Над 20 години работам во <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> секторот: изработка на веб-апликации по мерка, сајбер безбедност, софтверска архитектура, <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr>, хостинг услуги и управување со ИТ ризици.</p>
+                    <p class="section-lead">Како водечки аудитор за <abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 27001:2022, ISO 9001:2015 и <abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 42001 им помагам на организациите да постигнат усогласеност и да ги подобрат своите ИТ процеси. Воведувам системи за управување со безбедност на информации (<abbr data-ln-tooltip title="Систем за управување со безбедност на информации">ISMS</abbr>), а како партнер на WatchGuard ги штитам мрежите на компаниите.</p>
                     <ul class="tag-list">
                         <li class="badge-pill">Сајбер безбедност</li>
-                        <li class="badge-pill" data-theme="red"><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> стандарди</li>
+                        <li class="badge-pill" data-theme="red">ISO стандарди</li>
                         <li class="badge-pill" data-theme="amber">Софтверска архитектура</li>
                     </ul>
                 </header>
                 <ul id="metrics">
                     <li data-ln-reveal>
                         <strong><data value="20" data-ln-count>20</data>+</strong>
-                        <span>години искуство во <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr></span>
+                        <span>години искуство во ИТ</span>
                     </li>
                     <li data-theme="red" data-ln-reveal>
                         <strong><data value="{{SINCE:2016}}" data-ln-count>{{SINCE:2016}}</data></strong>
@@ -252,7 +252,7 @@
                         <header>
                             <p><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-building"></use></svg> livenetworks.mk</p>
                             <h3><img src="/img/livenetworks-mark.svg" width="72" height="72" alt="" loading="lazy"> Live Networks</h3>
-                            <p><abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> консалтинг, управувани услуги и сајбер безбедност. Тим на технички професионалци што од 2016 испорачува <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> решења на компании, претприемачи и граѓанскиот сектор.</p>
+                            <p><abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr> консалтинг, управувани услуги и сајбер безбедност. Тим на технички професионалци што од 2016 испорачува ИТ решења на компании, претприемачи и граѓанскиот сектор.</p>
                             <ul class="tag-list">
                                 <li>Основач и директор</li>
                                 <li>Куманово</li>
@@ -265,7 +265,7 @@
                             <li><strong><abbr data-ln-tooltip title="Северна Македонија">MK</abbr></strong> <span>седиште во Куманово</span></li>
                         </ul>
                         <ul class="checklist">
-                            <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-circle-check"></use></svg><span>Сертифицирана според <abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001:2015, <abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 27001:2022 и <abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 20000-1:2018</span></li>
+                            <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-circle-check"></use></svg><span>Сертифицирана според ISO 9001:2015, <abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 27001:2022 и ISO/IEC 20000-1:2018</span></li>
                             <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-circle-check"></use></svg><span>Партнер на WatchGuard за мрежна безбедност</span></li>
                             <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-circle-check"></use></svg><span>Сајбер безбедност, процена на ризик и <abbr data-ln-tooltip title="Систем за управување со безбедност на информации">ISMS</abbr></span></li>
                             <li><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-circle-check"></use></svg><span>Веб-апликации и платформи по мерка</span></li>
@@ -311,6 +311,7 @@
                 <header class="section-header" data-ln-reveal>
                     <p class="eyebrow">Искуство</p>
                     <h2 class="section-title">Две децении: од серверска соба до <abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> аудит</h2>
+                    <button type="button" class="btn btn-outline btn-sm" data-cv-print><svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-printer"></use></svg> <span>Печати / зачувај PDF</span></button>
                 </header>
 
                 <ol>
@@ -331,26 +332,9 @@
                                 </ul>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-ln" aria-controls="exp-ln"><span>Прикажи повеќе</span><span>Прикажи помалку</span></button>
+                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-ln" aria-controls="exp-ln"><span>Прикажи повеќе</span><span>Прикажи помалку</span> <svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ln-icon-chevron-down"></use></svg></button>
                     </li>
                     <li data-theme="red" data-ln-reveal>
-                        <header>
-                            <h3>Развивач на веб-апликации и тренер</h3>
-                            <p class="badge-pill"><time datetime="2012-03">03/2012</time> — <time datetime="2014-02">02/2014</time></p>
-                            <p>CyberSecurity.mk</p>
-                        </header>
-                        <p>Развој на Interactive Cyber Security Awareness Program (<abbr data-ln-tooltip title="Interactive Cyber Security Awareness Program">ICSAP</abbr>) со PHP рамката CodeIgniter.</p>
-                        <div id="exp-csmk" data-ln-toggle class="collapsible">
-                            <div class="collapsible-body">
-                                <ul>
-                                    <li>Тренер по PHP</li>
-                                    <li>Специјализирани обуки за безбедност на веб-апликации и мрежна инфраструктура</li>
-                                </ul>
-                            </div>
-                        </div>
-                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-csmk" aria-controls="exp-csmk"><span>Прикажи повеќе</span><span>Прикажи помалку</span></button>
-                    </li>
-                    <li data-theme="amber" data-ln-reveal>
                         <header>
                             <h3>Сениор развивач на веб-апликации</h3>
                             <p class="badge-pill"><time datetime="2010-04">04/2010</time> — <time datetime="2016-02">02/2016</time></p>
@@ -365,47 +349,79 @@
                                 </ul>
                             </div>
                         </div>
-                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-venikom" aria-controls="exp-venikom"><span>Прикажи повеќе</span><span>Прикажи помалку</span></button>
-                    </li>
-                    <li data-ln-reveal>
-                        <header>
-                            <h3>Систем администратор и мрежна безбедност</h3>
-                            <p class="badge-pill"><time datetime="2008-09">09/2008</time> — <time datetime="2010-03">03/2010</time></p>
-                            <p>Општина Куманово</p>
-                        </header>
-                        <p>Одржување на Windows мрежната инфраструктура и имплементација на мрежна безбедност. Член-консултант на групата за <abbr data-ln-tooltip title="Информатичка и комуникациска технологија">ИКТ</abbr> стратегија на Општината.</p>
-                    </li>
-                    <li data-theme="red" data-ln-reveal>
-                        <header>
-                            <h3>Мрежен администратор</h3>
-                            <p class="badge-pill"><time datetime="2008-05">05/2008</time> — <time datetime="2008-10">10/2008</time></p>
-                            <p>CableTel</p>
-                        </header>
-                        <p>Поставување и конфигурација на <abbr data-ln-tooltip title="Dynamic Host Configuration Protocol">DHCP</abbr> и Apache сервери и на Motorola модеми.</p>
+                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-venikom" aria-controls="exp-venikom"><span>Прикажи повеќе</span><span>Прикажи помалку</span> <svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ln-icon-chevron-down"></use></svg></button>
                     </li>
                     <li data-theme="amber" data-ln-reveal>
                         <header>
-                            <h3>Систем администратор</h3>
-                            <p class="badge-pill"><time datetime="2007-01">01/2007</time> — <time datetime="2008-05">05/2008</time></p>
-                            <p>W2, кабелска телевизија и интернет провајдер</p>
+                            <h3>Развивач на веб-апликации и тренер</h3>
+                            <p class="badge-pill"><time datetime="2012-03">03/2012</time> — <time datetime="2014-02">02/2014</time></p>
+                            <p>CyberSecurity.mk</p>
                         </header>
-                        <p>Мрежна инфраструктура од нула за нов провајдер: <abbr data-ln-tooltip title="Remote Authentication Dial-In User Service">RADIUS</abbr>, Linux и Windows; <abbr data-ln-tooltip title="Point-to-Point Protocol over Ethernet">PPPoE</abbr>, MySQL, Apache, <abbr data-ln-tooltip title="Dynamic Host Configuration Protocol">DHCP</abbr>. Софтвер за наплата и управување со клиенти (Delphi + MySQL).</p>
+                        <p>Развој на Interactive Cyber Security Awareness Program (<abbr data-ln-tooltip title="Interactive Cyber Security Awareness Program">ICSAP</abbr>) со PHP рамката CodeIgniter.</p>
+                        <div id="exp-csmk" data-ln-toggle class="collapsible">
+                            <div class="collapsible-body">
+                                <ul>
+                                    <li>Тренер по PHP</li>
+                                    <li>Специјализирани обуки за безбедност на веб-апликации и мрежна инфраструктура</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-csmk" aria-controls="exp-csmk"><span>Прикажи повеќе</span><span>Прикажи помалку</span> <svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ln-icon-chevron-down"></use></svg></button>
                     </li>
                     <li data-ln-reveal>
                         <header>
-                            <h3>Фриленсер</h3>
-                            <p class="badge-pill"><time datetime="2005-10">10/2005</time> — <time datetime="2012">2012</time></p>
-                            <p>Elance (денес Upwork)</p>
-                        </header>
-                        <p>Веб-апликации по мерка и консултации за клиенти од меѓународниот пазар.</p>
-                    </li>
-                    <li data-theme="red" data-ln-reveal>
-                        <header>
-                            <h3>Систем администратор и развој на софтвер за наплата</h3>
+                            <h3>Рана кариера</h3>
                             <p class="badge-pill"><time datetime="2005-09">09/2005</time> — <time datetime="2012-11">11/2012</time></p>
-                            <p>K-NET <abbr data-ln-tooltip title="Интернет провајдер">ISP</abbr> · Куманово</p>
+                            <p>Општина Куманово · CableTel · W2 · Elance · K-NET</p>
                         </header>
-                        <p>Веб-базиран софтвер за наплата за интернет провајдер и кабелски оператор; Linux сервери и <abbr data-ln-tooltip title="Remote Authentication Dial-In User Service">RADIUS</abbr>.</p>
+                        <p>Пет улоги: системска и мрежна администрација за општина и за интернет провајдери, софтвер за наплата и веб-апликации за клиенти од меѓународниот пазар.</p>
+                        <div id="exp-early" data-ln-toggle class="collapsible">
+                            <div class="collapsible-body">
+                                <ol>
+                                    <li>
+                                        <header>
+                                            <h4>Систем администратор и мрежна безбедност</h4>
+                                            <p class="badge-pill"><time datetime="2008-09">09/2008</time> — <time datetime="2010-03">03/2010</time></p>
+                                            <p>Општина Куманово</p>
+                                        </header>
+                                        <p>Одржување на Windows мрежната инфраструктура и имплементација на мрежна безбедност. Член-консултант на групата за <abbr data-ln-tooltip title="Информатичка и комуникациска технологија">ИКТ</abbr> стратегија на Општината.</p>
+                                    </li>
+                                    <li>
+                                        <header>
+                                            <h4>Мрежен администратор</h4>
+                                            <p class="badge-pill"><time datetime="2008-05">05/2008</time> — <time datetime="2008-10">10/2008</time></p>
+                                            <p>CableTel</p>
+                                        </header>
+                                        <p>Поставување и конфигурација на <abbr data-ln-tooltip title="Dynamic Host Configuration Protocol">DHCP</abbr> и Apache сервери и на Motorola модеми.</p>
+                                    </li>
+                                    <li>
+                                        <header>
+                                            <h4>Систем администратор</h4>
+                                            <p class="badge-pill"><time datetime="2007-01">01/2007</time> — <time datetime="2008-05">05/2008</time></p>
+                                            <p>W2, кабелска телевизија и интернет провајдер</p>
+                                        </header>
+                                        <p>Мрежна инфраструктура од нула за нов провајдер: <abbr data-ln-tooltip title="Remote Authentication Dial-In User Service">RADIUS</abbr>, Linux и Windows; <abbr data-ln-tooltip title="Point-to-Point Protocol over Ethernet">PPPoE</abbr>, MySQL, Apache, DHCP. Софтвер за наплата и управување со клиенти (Delphi + MySQL).</p>
+                                    </li>
+                                    <li>
+                                        <header>
+                                            <h4>Фриленсер</h4>
+                                            <p class="badge-pill"><time datetime="2005-10">10/2005</time> — <time datetime="2012">2012</time></p>
+                                            <p>Elance (денес Upwork)</p>
+                                        </header>
+                                        <p>Веб-апликации по мерка и консултации за клиенти од меѓународниот пазар.</p>
+                                    </li>
+                                    <li>
+                                        <header>
+                                            <h4>Систем администратор и развој на софтвер за наплата</h4>
+                                            <p class="badge-pill"><time datetime="2005-09">09/2005</time> — <time datetime="2012-11">11/2012</time></p>
+                                            <p>K-NET <abbr data-ln-tooltip title="Интернет провајдер">ISP</abbr> · Куманово</p>
+                                        </header>
+                                        <p>Веб-базиран софтвер за наплата за интернет провајдер и кабелски оператор; Linux сервери и RADIUS.</p>
+                                    </li>
+                                </ol>
+                            </div>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm" data-ln-toggle-for="exp-early" aria-controls="exp-early"><span>Прикажи повеќе</span><span>Прикажи помалку</span> <svg class="ln-icon ln-chevron" aria-hidden="true"><use href="#ln-icon-chevron-down"></use></svg></button>
                     </li>
                 </ol>
             </div>
@@ -436,7 +452,7 @@
                     </li>
                     <li data-theme="teal" data-ln-reveal>
                         <figure aria-hidden="true"><svg class="ln-icon"><use href="#ln-icon-code"></use></svg></figure>
-                        <h3>Веб развој и <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr></h3>
+                        <h3>Веб развој и SEO</h3>
                         <p>Веб-апликации по мерка, WordPress и Bricks, WooCommerce, оптимизација на перформанси и техничко <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr> со структурирани податоци.</p>
                     </li>
                 </ul>
@@ -466,7 +482,7 @@
                     <li data-theme="amber" data-ln-reveal>
                         <h3>Веб и квалитет</h3>
                         <ul class="tag-list">
-                            <li>WordPress</li><li>Bricks Builder</li><li>WooCommerce</li><li>Laravel</li><li>Ashlar</li><li>Техничко <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr></li><li>Schema markup</li><li><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001:2015</li><li>Оптимизација на процеси</li>
+                            <li>WordPress</li><li>Bricks Builder</li><li>WooCommerce</li><li>Laravel</li><li>Ashlar</li><li>Техничко <abbr data-ln-tooltip title="Оптимизација за пребарувачи">SEO</abbr></li><li>Schema markup</li><li>ISO 9001:2015</li><li>Оптимизација на процеси</li>
                         </ul>
                     </li>
                 </ul>
@@ -476,54 +492,51 @@
         <!-- ===================== CERTIFICATIONS + PARTNERS ===================== -->
         <div id="credentials" class="landing-section">
             <div class="landing-container">
-                <div class="grid-2">
-                    <section id="certifications" aria-labelledby="certifications-title">
-                        <header class="section-header" data-ln-reveal>
-                            <p class="eyebrow">Сертификати</p>
-                            <h2 id="certifications-title" class="section-title">Меѓународни сертификати</h2>
-                        </header>
-                        <ol>
-                            <li data-theme="red" data-ln-reveal>
-                                <abbr data-ln-tooltip title="ISO/IEC 42001">42001</abbr>
-                                <h3><abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 42001 Lead Auditor <mark class="badge-pill">Ново</mark></h3>
-                                <p>LRQA · <time datetime="2026">2026</time></p>
-                            </li>
-                            <li data-ln-reveal>
-                                <abbr data-ln-tooltip title="Information Technology Specialist">IT</abbr>
-                                <h3><abbr data-ln-tooltip title="Information Technology">IT</abbr> Specialist — Cybersecurity <mark class="badge-pill">Ново</mark></h3>
-                                <p>Certiport (Pearson VUE) · CertNexus · <time datetime="2025-12">декември 2025</time></p>
-                            </li>
-                            <li data-theme="teal" data-ln-reveal>
-                                <abbr data-ln-tooltip title="ISO/IEC 27001">27001</abbr>
-                                <h3><abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 27001:2022 Lead Auditor (<abbr data-ln-tooltip title="Систем за управување со безбедност на информации">ISMS</abbr> Auditor)</h3>
-                                <p>Intertek Bulgaria · <time datetime="2024-03">март 2024</time></p>
-                            </li>
-                            <li data-ln-reveal>
-                                <abbr data-ln-tooltip title="Македонски национален центар за одговор на компјутерски инциденти">CIRT</abbr>
-                                <h3>Основна обука за сајбер безбедност</h3>
-                                <p><abbr data-ln-tooltip title="Национален центар за одговор на компјутерски инциденти">MKD-CIRT</abbr> · <time datetime="2022-03">март 2022</time></p>
-                            </li>
-                            <li data-theme="amber" data-ln-reveal>
-                                <abbr data-ln-tooltip title="ISO 9001">9001</abbr>
-                                <h3><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001:2015 Lead Auditor (<abbr data-ln-tooltip title="Систем за управување со квалитет">QMS</abbr> Auditor)</h3>
-                                <p>RINA Academy · <time datetime="2017-04">април 2017</time></p>
-                            </li>
-                        </ol>
-                    </section>
-                    <section id="partners" aria-labelledby="partners-title">
-                        <header class="section-header" data-ln-reveal>
-                            <p class="eyebrow">Партнерство</p>
-                            <h2 id="partners-title" class="section-title">Мрежна безбедност</h2>
-                        </header>
-                        <ul>
-                            <li data-theme="red" data-ln-reveal>
-                                <p class="kicker">Партнер</p>
-                                <h3><img src="/img/watchguard.svg" width="146" height="42" alt="WatchGuard" loading="lazy"></h3>
-                                <p>Firewall и мрежна безбедност за компании: избор на решение, поставување и поддршка.</p>
-                            </li>
-                        </ul>
-                    </section>
-                </div>
+                <section id="certifications" aria-labelledby="certifications-title">
+                    <header class="section-header" data-ln-reveal>
+                        <p class="eyebrow">Сертификати</p>
+                        <h2 id="certifications-title" class="section-title">Меѓународни сертификати</h2>
+                    </header>
+                    <ol>
+                        <li data-theme="red" data-ln-reveal>
+                            <abbr data-ln-tooltip title="ISO/IEC 42001">42001</abbr>
+                            <h3><abbr data-ln-tooltip title="Меѓународна организација за стандардизација / Меѓународна електротехничка комисија">ISO/IEC</abbr> 42001 Lead Auditor <mark class="badge-pill">Ново</mark></h3>
+                            <p>LRQA · <time datetime="2026">2026</time></p>
+                        </li>
+                        <li data-ln-reveal>
+                            <abbr data-ln-tooltip title="Information Technology Specialist">IT</abbr>
+                            <h3><abbr data-ln-tooltip title="Information Technology">IT</abbr> Specialist — Cybersecurity <mark class="badge-pill">Ново</mark></h3>
+                            <p>Certiport (Pearson VUE) · CertNexus · <time datetime="2025-12">декември 2025</time></p>
+                        </li>
+                        <li data-theme="teal" data-ln-reveal>
+                            <abbr data-ln-tooltip title="ISO/IEC 27001">27001</abbr>
+                            <h3>ISO/IEC 27001:2022 Lead Auditor (<abbr data-ln-tooltip title="Систем за управување со безбедност на информации">ISMS</abbr> Auditor)</h3>
+                            <p>Intertek Bulgaria · <time datetime="2024-03">март 2024</time></p>
+                        </li>
+                        <li data-ln-reveal>
+                            <abbr data-ln-tooltip title="Македонски национален центар за одговор на компјутерски инциденти">CIRT</abbr>
+                            <h3>Основна обука за сајбер безбедност</h3>
+                            <p><abbr data-ln-tooltip title="Национален центар за одговор на компјутерски инциденти">MKD-CIRT</abbr> · <time datetime="2022-03">март 2022</time></p>
+                        </li>
+                        <li data-theme="amber" data-ln-reveal>
+                            <abbr data-ln-tooltip title="ISO 9001">9001</abbr>
+                            <h3><abbr data-ln-tooltip title="Меѓународна организација за стандардизација">ISO</abbr> 9001:2015 Lead Auditor (<abbr data-ln-tooltip title="Систем за управување со квалитет">QMS</abbr> Auditor)</h3>
+                            <p>RINA Academy · <time datetime="2017-04">април 2017</time></p>
+                        </li>
+                    </ol>
+                </section>
+                <section id="partners" data-theme="red" aria-labelledby="partners-title" data-ln-reveal>
+                    <header>
+                        <p class="eyebrow">Партнерство</p>
+                        <h2 id="partners-title" class="section-sub">Мрежна безбедност</h2>
+                    </header>
+                    <ul>
+                        <li>
+                            <h3><img src="/img/watchguard.svg" width="146" height="42" alt="WatchGuard" loading="lazy"></h3>
+                            <p>Firewall и мрежна безбедност за компании: избор на решение, поставување и поддршка.</p>
+                        </li>
+                    </ul>
+                </section>
             </div>
         </div>
 
@@ -537,22 +550,22 @@
                 <ul class="grid-2" data-theme="red">
                     <li data-ln-reveal>
                         <p class="kicker"><time datetime="2026-09-16">2026</time> · Подкаст „Поткастрување“</p>
-                        <h3><a href="https://www.youtube.com/watch?v=k9zSVYHEU94">Дата центри: за кога, под чии услови и на чија сметка?</a></h3>
+                        <h3><a href="https://www.youtube.com/watch?v=k9zSVYHEU94">Дата центри: за кога, под чии услови и на чија сметка?&nbsp;<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></h3>
                         <p>Гостин во подкаст: дата центрите и вештачката интелигенција — дали стравот од нив е оправдан.</p>
                     </li>
                     <li data-ln-reveal>
                         <p class="kicker"><time datetime="2026-03-26">2026</time> · Интервју · Marketing365</p>
-                        <h3><a href="https://marketing365.mk/razgovor-so-it-ekspertot-dalibor-sojic-saber-bezbednosta-ne-e-luksus-tuku-nuznost/">Сајбер безбедноста не е луксуз — туку нужност</a></h3>
+                        <h3><a href="https://marketing365.mk/razgovor-so-it-ekspertot-dalibor-sojic-saber-bezbednosta-ne-e-luksus-tuku-nuznost/">Сајбер безбедноста не е луксуз — туку нужност&nbsp;<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></h3>
                         <p>Како компаниите, без разлика на големината, да ги постават <abbr data-ln-tooltip title="Информатичка технологија">ИТ</abbr>-системите безбедно, да реагираат на инциденти и да изградат поотпорна инфраструктура.</p>
                     </li>
                     <li data-ln-reveal>
                         <p class="kicker"><time datetime="2023">2023</time> · WordCamp Скопје</p>
-                        <h3><a href="https://skopje.wordcamp.org/2023/session/do-your-marketing-campaigns-end-up-in-the-right-place-and-not-spam/" lang="en">Do your marketing campaigns end up in the right place and not spam?</a></h3>
+                        <h3><a href="https://skopje.wordcamp.org/2023/session/do-your-marketing-campaigns-end-up-in-the-right-place-and-not-spam/" lang="en">Do your marketing campaigns end up in the right place and not spam?&nbsp;<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></h3>
                         <p>Испорачливост на e-mail кампањи: <abbr data-ln-tooltip title="Sender Policy Framework">SPF</abbr>, <abbr data-ln-tooltip title="DomainKeys Identified Mail">DKIM</abbr>, <abbr data-ln-tooltip title="Domain-based Message Authentication, Reporting and Conformance">DMARC</abbr> и репутација на испраќачот.</p>
                     </li>
                     <li data-ln-reveal>
                         <p class="kicker"><time datetime="2019">2019</time> · WordCamp Скопје</p>
-                        <h3><a href="https://skopje.wordcamp.org/2019/session/security-tips-and-tricks/" lang="en">Security tips and tricks</a></h3>
+                        <h3><a href="https://skopje.wordcamp.org/2019/session/security-tips-and-tricks/" lang="en">Security tips and tricks&nbsp;<svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></h3>
                         <p>Најдобри практики за сајбер безбедност пред публика од над 150 учесници.</p>
                     </li>
                 </ul>
@@ -584,10 +597,10 @@
                         </a>
                     </nav>
                     <ul class="tag-list">
-                        <li><a href="https://livenetworks.mk">livenetworks.mk</a></li>
-                        <li><a href="https://ashlar.software">ashlar.software</a></li>
-                        <li><a href="https://github.com/livenetworks/ln-ashlar">GitHub · Ashlar</a></li>
-                        <li><a href="https://www.npmjs.com/package/@livenetworks/ashlar">npm · @livenetworks/ashlar</a></li>
+                        <li><a href="https://livenetworks.mk">livenetworks.mk <svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></li>
+                        <li><a href="https://ashlar.software">ashlar.software <svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></li>
+                        <li><a href="https://github.com/livenetworks/ln-ashlar">GitHub · Ashlar <svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></li>
+                        <li><a href="https://www.npmjs.com/package/@livenetworks/ashlar">npm · @livenetworks/ashlar <svg class="ln-icon" aria-hidden="true"><use href="#ln-icon-arrow-up-right"></use></svg></a></li>
                     </ul>
                     <p>Куманово, Северна Македонија · достапен on-site, хибридно и remote</p>
                 </div>
@@ -598,7 +611,7 @@
     <footer class="site-footer">
         <div class="landing-container">
             <a href="#hero" class="nav-brand" data-ln-scroll>
-                <span class="brand-dots" aria-hidden="true"></span>
+                <svg viewBox="0 0 32 32" width="24" height="24" fill="none" aria-hidden="true"><use href="#cv-acacia"></use></svg>
                 Далибор Шојиќ
             </a>
             <p>© <time datetime="{{YEAR}}">{{YEAR}}</time> · Основач на Live Networks · Изработено со <a href="https://ashlar.software">Ashlar</a></p>

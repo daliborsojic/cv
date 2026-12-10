@@ -2,7 +2,7 @@
 
 // Ashlar owns the hero shell (.hero-section, .hero-title, .text-gradient,
 // .hero-lead, .hero-actions, .btn-hero). This file is the art direction:
-// a bigger name, the rotating role, quick facts and the orbiting portrait.
+// a bigger name, the rotating role and the orbiting portrait.
 #hero {
     --text-hero: clamp(3.1rem, 8.2vw, 6.75rem);
     --lh-hero: .95;
@@ -11,7 +11,12 @@
     min-block-size: calc(100svh - 4.25rem);
     overflow: visible;   // rings and badges spill past the section
 
-    .split-layout { @include mq-up(lg) { grid-template-columns: 1.15fr .85fr; } }
+    // One column up to lg: between ashlar's 960px split and lg the badges have
+    // no room. minmax(0, …) lets the portrait shrink with its column.
+    .split-layout {
+        grid-template-columns: minmax(0, 1fr);
+        @include mq-up(lg) { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); }
+    }
 
     h1 {
         margin-block-start: var(--size-lg);
@@ -33,26 +38,16 @@
         color: var(--fg-muted);
     }
 
-    // Three quick facts, one accent each (data-theme).
-    header > ul:last-child {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--size-md) 2.5rem;
-
-        strong {
-            display: block;
-            font: 750 clamp(1.75rem, 3vw, 2.25rem) var(--font-display);
-            line-height: 1.15;
-            color: var(--color-accent);
-        }
-        span { font-size: var(--text-sm); color: var(--fg-muted); }
-    }
+    .hero-actions { margin-block-end: 0; }
 
     // ---- Portrait: partial orbit rings + floating credential badges ----
+    // Everything that spills past the photo stays inside the column gap on the
+    // left and the container padding on the right, at every width from lg up.
     figure {
         position: relative;
         justify-self: center;
         inline-size: min(26rem, 76vw);
+        @include mq-up(lg) { inline-size: min(26rem, 100%); }
         aspect-ratio: 1;
         margin: var(--size-xl) 0 0;
 
@@ -75,9 +70,9 @@
             pointer-events: none;
             mask: radial-gradient(farthest-side, transparent calc(100% - 5px), #000 calc(100% - 4px));
         }
-        &::before    { inset: -4%;   background: conic-gradient(from 10deg,  var(--cv-amber) 0 30%, transparent 0); }
-        &::after     { inset: -13%;  background: conic-gradient(from 190deg, var(--cv-blue) 0 26%, transparent 0); }
-        > ul::before { inset: -8.5%; background: conic-gradient(from 200deg, var(--cv-red) 0 21%, transparent 0); }
+        &::before    { inset: -3%;   background: conic-gradient(from 10deg,  var(--cv-amber) 0 30%, transparent 0); }
+        &::after     { inset: -9%;   background: conic-gradient(from 190deg, var(--cv-blue) 0 26%, transparent 0); }
+        > ul::before { inset: -6%;   background: conic-gradient(from 200deg, var(--cv-red) 0 21%, transparent 0); }
 
         > ul > li {
             position: absolute;
@@ -98,9 +93,9 @@
             strong { font: 650 var(--text-sm) var(--font-display); }
             span { color: var(--fg-muted); }
         }
-        > ul > li:nth-child(1) { inset: 1% auto auto -16%; }
-        > ul > li:nth-child(2) { inset: auto auto 20% -26%; }
-        > ul > li:nth-child(3) { inset: auto -12% -3% auto; }
+        > ul > li:nth-child(1) { inset: -4% auto auto 10%; }
+        > ul > li:nth-child(2) { inset: auto auto 6% -12%; }
+        > ul > li:nth-child(3) { inset: auto -6% -9% auto; }
     }
 
     // Scroll cue: a mouse outline with a moving wheel.
