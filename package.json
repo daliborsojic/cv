@@ -13,6 +13,7 @@
     "@livenetworks/ashlar": "file:../../../../../laragon/www/ln-ashlar"
   },
   "devDependencies": {
+    "@fontsource-variable/geologica": "^5.3.1",
     "@fontsource-variable/onest": "^5.3.2",
     "@fontsource-variable/unbounded": "^5.3.1",
     "sass": "^1.109.0"

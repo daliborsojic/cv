@@ -5,7 +5,7 @@
 // a bigger name, the rotating role and the orbiting portrait.
 #hero {
     --text-hero: clamp(3.1rem, 8.2vw, 6.75rem);
-    --lh-hero: .95;
+    --lh-hero: 1;
     display: grid;
     align-items: center;
     min-block-size: calc(100svh - 4.25rem);

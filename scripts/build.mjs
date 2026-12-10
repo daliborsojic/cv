@@ -19,8 +19,8 @@ const TEXT = new Set([".html", ".xml", ".txt", ".webmanifest"]);
 
 // Self-hosted variable fonts: cyrillic + latin subsets only (MK + EN pages).
 const FONTS = [
-    "@fontsource-variable/unbounded/files/unbounded-cyrillic-wght-normal.woff2",
-    "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2",
+    "@fontsource-variable/geologica/files/geologica-cyrillic-wght-normal.woff2",
+    "@fontsource-variable/geologica/files/geologica-latin-wght-normal.woff2",
     "@fontsource-variable/onest/files/onest-cyrillic-wght-normal.woff2",
     "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2",
 ];
