@@ -15,9 +15,7 @@ npm run serve        # preview dist/
 
 ## Deploy (Cloudflare Pages)
 
-`dist/` is committed: Cloudflare serves it as is and builds nothing, because
-`@livenetworks/ashlar` is a local `file:` link that only exists on this
-machine. Workflow: change `src/` → `npm run build` → commit `src/` and
+`dist/` is committed: Cloudflare serves it as is and builds nothing. Workflow: change `src/` → `npm run build` → commit `src/` and
 `dist/` together → push. Cloudflare deploys on every push to `main`.
 
 Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git:
@@ -28,7 +26,7 @@ Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git
 | Framework preset | None |
 | Build command | *(empty)* |
 | Build output directory | `dist` |
-| Environment variable | `SKIP_DEPENDENCY_INSTALL` = `true` (otherwise Pages runs `npm install` and fails on the local link) |
+| Environment variable | `SKIP_DEPENDENCY_INSTALL` = `true` (nothing is built there, so `npm install` is not needed) |
 
 Then Custom domains → add the domain set as `SITE_URL`.
 `dist/_headers` sets security headers and font/image caching; `dist/404.html`

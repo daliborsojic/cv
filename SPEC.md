@@ -42,7 +42,7 @@ This file is the brief for implementing and finishing the project in VS Code
 dalibor-cv/
 ├─ SPEC.md                  ← this file
 ├─ README.md                ← how to build / run
-├─ package.json             ← @livenetworks/ashlar (local file: link for now) + sass + fonts
+├─ package.json             ← @livenetworks/ashlar (npm) + sass + fonts
 ├─ site.config.json         ← SITE_URL, LINKEDIN_URL (tokens in HTML/XML)
 ├─ scripts/
 │  └─ build.mjs             ← src → dist, {{TOKENS}}, sass, ashlar IIFE, self-hosted fonts
@@ -120,8 +120,7 @@ The site needs ashlar's landing layer (SCSS entry `theme/ashlar-landing`,
 bundle `dist/ashlar.iife.js`) with the print-safe `ln-reveal`: its armed state
 is scoped to `screen`. That ships in **v2.8.0**; with v2.7.0 every section the
 reader has not scrolled to prints blank.
-`package.json` points at the local checkout
-(`file:../../../../../laragon/www/ln-ashlar`); switch once v2.8.0 is on npm.
+`package.json` takes it from npm (`^2.8.0`).
 
 ---
 
@@ -223,8 +222,8 @@ Open:
 
 ## 6. Release order
 
-1. Publish ashlar v2.8.0, then bump `@livenetworks/ashlar` from the local link
-   to it.
+1. Ashlar comes from npm. For a newer release:
+   `npm install @livenetworks/ashlar@latest`, then `npm run build`.
 2. Set config tokens, `npm run build`, deploy `dist/`.
 3. SEO validation (§4).
 
